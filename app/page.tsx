@@ -1,6 +1,40 @@
 import Elias from '@/components/ui/elias-author-hero'
+import { Component as CardCarousel3D } from '@/components/ui/3d-card-carousel'
+import FrostedFolderLookbook, { type FolderSheet } from '@/components/ui/frosted-folder-lookbook'
 import HelixRibbonHero, { type HelixProject } from '@/components/ui/helix-ribbon-hero'
 import { InkwellScrollComic } from '@/components/ui/inkwell-scroll-comic'
+import { CertificatesGallery } from '@/components/certificates-gallery'
+
+const EXPERIENCE_SHEETS: FolderSheet[] = [
+  {
+    image: '/certificates/cognifyz-internship.jpg',
+    alt: 'Cognifyz Technologies Internship Completion Certificate',
+    code: 'Dec 25 – Jan 26',
+    title: 'Cognifyz Tech',
+    detail: 'Frontend Intern · 5+ UIs · -20% layout bugs',
+  },
+  {
+    image: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-06.webp',
+    alt: 'ToriiMinds Full-Stack Engineering',
+    code: '2026',
+    title: 'ToriiMinds',
+    detail: 'Full-Stack Trainee · 5 MERN apps · +35% speed',
+  },
+  {
+    image: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-09.webp',
+    alt: 'Nagarjuna College of Engineering and Technology',
+    code: '2023 – 2027',
+    title: 'NCET Bengaluru',
+    detail: 'B.E. ISE · DSA, OOP, DBMS, ML, UX',
+  },
+  {
+    image: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-04.webp',
+    alt: 'Open-Source React Component Library on npm',
+    code: '2026',
+    title: 'React npm Lib',
+    detail: 'Open-source component library published on npm',
+  },
+]
 
 const HELIX_PROJECTS: HelixProject[] = [
   { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-01.webp', title: 'CollabSpace' },
@@ -28,8 +62,8 @@ export default function Home() {
             { label: 'Projects', href: '#projects' },
           ],
           right: [
-            { label: 'About', href: '#about' },
-            { label: 'Contact', href: '#contact' },
+            { label: 'Experience', href: '#experience' },
+            { label: 'Certificates', href: '#certificates' },
           ],
         }}
         navCta={{ label: 'Contact', href: 'mailto:0243roshan@gmail.com' }}
@@ -126,6 +160,32 @@ export default function Home() {
           foreground="#171412"
           fontHref={null}
         />
+      </section>
+
+      <section id="experience" aria-label="Experience" className="grid grid-cols-1 bg-[#171412] lg:grid-cols-2">
+        <div className="h-[75svh] border-b border-[#f6f4f0]/10 lg:h-[100svh] lg:border-r lg:border-b-0">
+          <CardCarousel3D />
+        </div>
+        <div className="h-[85svh] lg:h-[100svh]">
+          <FrostedFolderLookbook
+            title="Experience"
+            subtitle="Internship & Engineering"
+            line="Bengaluru · 2025 – 2027"
+            footer="Click folder to inspect"
+            wordmark="Roshan"
+            sheets={EXPERIENCE_SHEETS}
+            openLabel="Open experience file"
+            closeLabel="Close experience file"
+            tint="#ff4829"
+            paper="#fbf9f5"
+            background="#171412"
+            height="100%"
+          />
+        </div>
+      </section>
+
+      <section id="certificates" aria-label="Certificates" className="border-t border-[#171412]/10 bg-[#f6f4f0]">
+        <CertificatesGallery />
       </section>
 
       <footer

@@ -1,0 +1,41 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { CertificatesGallery } from '@/components/certificates-gallery'
+
+export const metadata: Metadata = {
+  title: 'Certificates — Roshan Gowda S',
+  description: 'Verified certifications and internship credentials of Roshan Gowda S.',
+}
+
+export default function CertificatesPage() {
+  return (
+    <main className="min-h-svh bg-[#f6f4f0] text-[#171412]">
+      <header className="mx-auto flex h-16 w-[min(100%-32px,1440px)] items-center justify-between sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)]">
+        <Link
+          href="/"
+          className="font-display text-xl font-black tracking-[-0.04em] uppercase text-[#ff4829]"
+        >
+          Roshan
+        </Link>
+        <nav className="flex items-center gap-6 font-mono text-[12px] font-medium tracking-[0.12em] uppercase">
+          <Link href="/" className="transition-colors hover:text-[#ff4829]">
+            Home
+          </Link>
+          <Link href="/#projects" className="transition-colors hover:text-[#ff4829]">
+            Projects
+          </Link>
+          <Link href="/#about" className="transition-colors hover:text-[#ff4829]">
+            About
+          </Link>
+          <a
+            href="mailto:0243roshan@gmail.com"
+            className="rounded-full bg-[#171412] px-4 py-1.5 text-[#f6f4f0] transition-colors hover:bg-[#ff4829]"
+          >
+            Contact
+          </a>
+        </nav>
+      </header>
+      <CertificatesGallery />
+    </main>
+  )
+}
