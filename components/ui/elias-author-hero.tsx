@@ -17,7 +17,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useId, use
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon, XIcon } from 'lucide-react'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array< string | false | null | undefined >) => classes.filter(Boolean).join(' ')
@@ -849,13 +849,40 @@ const HeroNavbar = () => {
   const { BRAND, MOTION, NAV_CTA, NAV_LINKS, NAV_STATUS } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Vars
   const { left, right } = NAV_LINKS
+  const allLinks = [...left, ...right]
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const prevOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.documentElement.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
 
   return (
-    <header className='ea-wrap'>
+    <header className='ea-wrap relative z-40'>
       <nav aria-label='Main' className='ea-nav'>
+        <button
+          type='button'
+          aria-expanded={menuOpen}
+          aria-controls='ea-mobile-drawer'
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen((v) => !v)}
+          className='ea-nav-burger sm:hidden inline-flex size-11 items-center justify-center rounded-full border border-ea-ink/25 text-ea-ink transition-colors hover:border-ea-accent hover:text-ea-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ea-accent'
+        >
+          {menuOpen ? <XIcon className='size-5' /> : <MenuIcon className='size-5' />}
+        </button>
+
         <a
           href={BRAND.href}
           className='ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'
@@ -905,6 +932,67 @@ const HeroNavbar = () => {
           {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
         </m.div>
       </nav>
+
+      {menuOpen && (
+        <div
+          id='ea-mobile-drawer'
+          role='dialog'
+          aria-modal='true'
+          aria-label='Mobile navigation'
+          className='fixed inset-0 z-50 flex flex-col justify-between bg-ea-page px-5 py-6 text-ea-ink sm:hidden'
+        >
+          <div className='flex items-center justify-between'>
+            <span className='font-ea-display text-2xl font-black tracking-[-0.045em] uppercase text-ea-accent'>
+              {BRAND.name}
+            </span>
+            <button
+              type='button'
+              onClick={() => setMenuOpen(false)}
+              aria-label='Close navigation menu'
+              className='inline-flex size-11 items-center justify-center rounded-full border border-ea-ink/25 text-ea-ink transition-colors hover:border-ea-accent hover:text-ea-accent'
+            >
+              <XIcon className='size-5' />
+            </button>
+          </div>
+
+          <ul className='flex flex-col gap-2 py-8'>
+            {allLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={link.active ? 'page' : undefined}
+                  className={cn(
+                    'flex min-h-12 items-center justify-between border-b border-ea-ink/10 py-3 font-ea-display text-3xl font-black tracking-[-0.02em] uppercase transition-colors hover:text-ea-accent',
+                    link.active ? 'text-ea-accent' : 'text-ea-ink'
+                  )}
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRightIcon className='size-5 text-ea-accent' />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className='flex flex-col gap-3'>
+            {NAV_STATUS.label && (
+              <p className='font-ea-mono text-[11px] uppercase tracking-[0.16em] text-ea-muted'>
+                {NAV_STATUS.label} · {NAV_STATUS.detail}
+              </p>
+            )}
+            {NAV_CTA && (
+              <a
+                href={NAV_CTA.href}
+                onClick={() => setMenuOpen(false)}
+                className='inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ea-ink px-6 font-ea-mono text-xs font-medium uppercase tracking-[0.14em] text-ea-page'
+              >
+                <span>{NAV_CTA.label}</span>
+                <ArrowUpRightIcon className='size-4 text-ea-accent' />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   )
 }
@@ -1515,9 +1603,9 @@ const FeaturedBook = () => {
         {open ? `${book.title}. ${book.chapter}: ${book.chapterTitle}. ${book.text}` : ''}
       </p>
 
-      <figcaption className='ea-book-caption flex items-center gap-3'>
+      <figcaption className='ea-book-caption flex flex-wrap items-center gap-x-3 gap-y-1 sm:flex-nowrap'>
         <m.span
-          className='ea-book-label text-ea-ink mr-auto text-[15px] font-medium whitespace-nowrap'
+          className='ea-book-label text-ea-ink mr-auto text-[14px] sm:text-[15px] font-medium sm:whitespace-nowrap'
           initial={{ opacity: 0, transform: 'translateX(-12px)' }}
           animate={started ? { opacity: 1, transform: 'translateX(0px)' } : undefined}
           transition={reveal(reduceMotion, delays.book + 0.45, 0.8)}
@@ -1532,7 +1620,7 @@ const FeaturedBook = () => {
           </m.span>
         </m.span>
         <m.span
-          className='ea-book-topics text-ea-muted text-[13px] whitespace-nowrap'
+          className='ea-book-topics text-ea-muted text-[12px] sm:text-[13px] sm:whitespace-nowrap'
           initial={{ opacity: 0 }}
           animate={started ? { opacity: 1 } : undefined}
           transition={reveal(reduceMotion, delays.book + 0.6, 0.8)}
@@ -1916,34 +2004,33 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-nav {
   container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  row-gap: 6px;
   padding-block: 14px 6px;
+}
+
+.ea-nav-burger {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: start;
 }
 
 .ea-nav-logo {
   grid-row: 1;
-  grid-column: 1 / -1;
+  grid-column: 2;
   justify-self: center;
 }
 
 .ea-nav-cta {
   grid-row: 1;
-  grid-column: 1 / -1;
+  grid-column: 3;
   justify-self: end;
 }
 
 .ea-nav-left,
 .ea-nav-right {
-  display: contents;
+  display: none;
   white-space: nowrap;
-}
-
-.ea-nav-left > li,
-.ea-nav-right > li {
-  grid-row: 2;
 }
 
 /**
@@ -2026,12 +2113,16 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 @media (min-width: 640px) {
   .ea-nav {
     --ea-nav-u: calc(100cqw / 1280);
-    --ea-nav-gap: clamp(16px, 2.6vw, 28px);
+    --ea-nav-gap: clamp(12px, 2vw, 24px);
     grid-template-columns: 1fr auto 1fr;
     grid-template-areas: 'left logo right';
     justify-content: normal;
     height: var(--ea-nav-h);
     padding-block: 0;
+  }
+
+  .ea-nav-burger {
+    display: none;
   }
 
   .ea-nav-logo {
@@ -2416,7 +2507,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 380px;
+  min-height: 300px;
 }
 
 .ea-letter-sheet,
@@ -2449,13 +2540,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   right: 14px;
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
+  width: clamp(58px, 16vw, 76px);
+  height: clamp(58px, 16vw, 76px);
   padding: 0 0 0 0.16em;
   border: 2px solid var(--color-ea-accent);
   border-radius: 50%;
   color: var(--color-ea-accent);
-  font-size: 10.5px;
+  font-size: clamp(9px, 2.4vw, 10.5px);
   font-weight: 700;
   line-height: 1.3;
   text-align: center;

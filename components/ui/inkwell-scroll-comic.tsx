@@ -152,9 +152,6 @@ export function InkwellScrollComic({
   height = "min(100svh, 900px)",
   name = "Roshan Gowda",
   captions = DEFAULT_CAPTIONS,
-  outro = "The next chapter starts with a hello.",
-  cta = { label: "Say hello", href: "/#contact" },
-  homeLink,
   scrollMode = "container",
   assets = IMG,
   faceSrc = "/images/roshan-face.png",
@@ -274,7 +271,8 @@ export function InkwellScrollComic({
     layout()
     if (document.fonts) document.fonts.ready.then(layout)
 
-    let target = 0, p = 0, t0 = performance.now(), last = t0, raf = 0
+    let target = 0, p = 0, last = performance.now(), raf = 0
+    const t0 = last
     const onScroll = () => {
       if (scrollMode === "window") {
         const rect = track.getBoundingClientRect()
@@ -354,7 +352,11 @@ export function InkwellScrollComic({
         const n = iscTyped(text.length, t)
         if (span.dataset.n !== String(n)) {
           span.dataset.n = String(n)
-          span.firstChild ? (span.firstChild.nodeValue = text.slice(0, n)) : span.appendChild(document.createTextNode(text.slice(0, n)))
+          if (span.firstChild) {
+            span.firstChild.nodeValue = text.slice(0, n)
+          } else {
+            span.appendChild(document.createTextNode(text.slice(0, n)))
+          }
         }
         const caret = span.nextElementSibling as HTMLElement | null
         if (caret) caret.style.display = t > 0 && t < 1 ? "inline-block" : "none"

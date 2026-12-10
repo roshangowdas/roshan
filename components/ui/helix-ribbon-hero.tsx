@@ -158,7 +158,7 @@ const CSS = [
   ".hrh-nav a:hover{color:#ff4829}",
   ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
   ".hrh-links span{opacity:.75}",
-  ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
+  ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding:var(--hrh-g)}",
   ".hrh-bio{margin:0;max-width:26em;font-size:clamp(14px,1.25vw,18px);font-weight:400;line-height:1.45;color:#77716e}",
   ".hrh-hint{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#77716e}",
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#ff4829}",
@@ -166,7 +166,8 @@ const CSS = [
   ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
   ".hrh-card-img{position:relative;overflow:hidden;border-radius:10px;background:#efe9df;box-shadow:0 18px 40px -20px rgba(23,20,18,0.35)}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
-  ".hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1}",
+  ".hrh-cap{display:flex;justify-content:space-between;gap:6px;padding-top:10px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:clamp(10px,2.6vw,12px);font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}",
+  ".hrh-cap>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
@@ -175,10 +176,6 @@ const CSS = [
 ].join("\n")
 
 const px = (v: number) => v.toFixed(2) + "px"
-
-function prefersReduced() {
-  return typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-}
 
 export default function HelixRibbonHero({
   height = "100svh",
@@ -215,11 +212,19 @@ export default function HelixRibbonHero({
 
   const ribbon = projects.slice(0, 12).reverse()
   const tiles = projects.slice(0, 6)
+  const tileCount = tiles.length
   const [ready, setReady] = React.useState(false)
-  const [reduced, setReduced] = React.useState(false)
+  const reduced = React.useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+      mq.addEventListener("change", onChange)
+      return () => mq.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  )
 
   React.useEffect(() => {
-    setReduced(prefersReduced())
     let live = true
     const go = () => live && setReady(true)
     const fonts = typeof document !== "undefined" ? document.fonts : undefined
@@ -335,20 +340,22 @@ export default function HelixRibbonHero({
         countEl.style.top = px(H / 2 + baseline2 - ch)
       }
 
-      // grid
+      // grid (capped at 1440px centered on ultra-wide / 4K displays)
       const cols = mobile ? 2 : 3
       const gx = mobile ? 12 : Math.round(g * 0.9)
       const gy = mobile ? 22 : Math.round(g * 1.2)
       const navEl = stage.querySelector(".hrh-nav") as HTMLElement | null
       const navH = navEl ? navEl.offsetHeight : 0
+      const gridW = Math.min(W - 2 * g, 1440)
+      const gridLeft = (W - gridW) / 2
       L.cols = cols
-      L.tw = (W - 2 * g - (cols - 1) * gx) / cols
+      L.tw = (gridW - (cols - 1) * gx) / cols
       L.th = L.tw / 1.5
-      const capRow = 22
-      const rows = Math.ceil(tiles.length / cols)
+      const capRow = 26
+      const rows = Math.ceil(tileCount / cols)
       L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
       L.top = navH + (mobile ? 12 : g * 0.6)
-      L.slot = tiles.map((_, i) => ({ x: g + (i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
+      L.slot = Array.from({ length: tileCount }, (_, i) => ({ x: gridLeft + (i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
       cards.forEach((c) => {
         const img = c.firstElementChild as HTMLElement
         img.style.width = px(L.tw)
@@ -491,7 +498,7 @@ export default function HelixRibbonHero({
       window.removeEventListener("touchstart", handControl)
       window.removeEventListener("keydown", handControl)
     }
-  }, [ready, reduced, ribbon.length, tiles.length, autoPlay])
+  }, [ready, reduced, ribbon.length, tileCount, autoPlay])
 
   const renderChars = (text: string, markLead = false) =>
     Array.from(text).map((c, i) => (

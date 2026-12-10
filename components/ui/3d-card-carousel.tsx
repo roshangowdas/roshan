@@ -71,6 +71,7 @@ export function Component({
     };
 
     const handleWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 1024) return;
       e.preventDefault();
       let delta = e.deltaY;
       if (e.deltaMode === 1) delta *= 32;
@@ -144,10 +145,10 @@ export function Component({
       const w = containerRef.current?.clientWidth || window.innerWidth;
       const h = containerRef.current?.clientHeight || window.innerHeight;
 
-      let cardW = Math.round(w * 0.28 + 120);
-      const heightFactor = Math.min(1.0, Math.max(0.65, h / 850));
+      let cardW = w < 500 ? Math.round(w * 0.78) : Math.round(w * 0.28 + 120);
+      const heightFactor = Math.min(1.0, Math.max(0.68, h / 850));
       cardW = Math.round(cardW * heightFactor);
-      cardW = Math.min(340, Math.max(180, cardW));
+      cardW = Math.min(340, Math.max(230, cardW));
       const cardH = Math.round(cardW / 1.5925);
 
       setMetrics({ cardW, cardH });
@@ -417,9 +418,33 @@ export function Component({
         </div>
       </div>
 
-      <p className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.26em] text-[#f6f4f0]/60 whitespace-nowrap">
-        Scroll card area to flip
-      </p>
+      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            targetProgress.current += 1;
+            lastScrollTime.current = performance.now();
+          }}
+          aria-label="Previous experience card"
+          className="inline-flex min-h-11 items-center rounded-full border border-[#f6f4f0]/20 bg-[#171412]/80 px-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f6f4f0] transition-colors hover:border-[#ff4829] hover:text-[#ff4829] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4829]"
+        >
+          Prev
+        </button>
+        <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-[#f6f4f0]/60 sm:inline">
+          Scroll or tap
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            targetProgress.current -= 1;
+            lastScrollTime.current = performance.now();
+          }}
+          aria-label="Next experience card"
+          className="inline-flex min-h-11 items-center rounded-full border border-[#f6f4f0]/20 bg-[#171412]/80 px-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f6f4f0] transition-colors hover:border-[#ff4829] hover:text-[#ff4829] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4829]"
+        >
+          Next
+        </button>
+      </div>
     </div>
   );
 }

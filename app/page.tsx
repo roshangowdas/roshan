@@ -199,17 +199,17 @@ export default function Home() {
               Bengaluru, Karnataka, India · +91 6366309511
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 font-mono text-[13px]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[13px]">
             <a
               href="mailto:0243roshan@gmail.com"
-              className="text-[#f6f4f0] underline decoration-[#ff4829] underline-offset-4 transition-colors hover:text-[#ff4829]"
+              className="inline-flex min-h-11 items-center break-all text-[#f6f4f0] underline decoration-[#ff4829] underline-offset-4 transition-colors hover:text-[#ff4829]"
             >
               0243roshan@gmail.com
             </a>
-            <a href="tel:+916366309511" className="text-[#f6f4f0]/80 transition-colors hover:text-[#ff4829]">
+            <a href="tel:+916366309511" className="inline-flex min-h-11 items-center text-[#f6f4f0]/80 transition-colors hover:text-[#ff4829]">
               +91 6366309511
             </a>
-            <a href="#top" className="text-[#ff4829] uppercase tracking-[0.12em] hover:opacity-80">
+            <a href="#top" className="inline-flex min-h-11 items-center text-[#ff4829] uppercase tracking-[0.12em] hover:opacity-80">
               Top ↑
             </a>
           </div>

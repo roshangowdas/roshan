@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171412"/>
+      <stop offset="65%" stop-color="#1d1815"/>
+      <stop offset="100%" stop-color="#120f0d"/>
+    </linearGradient>
+    <radialGradient id="accentGlow" cx="76%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#ff4829" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#ff4829" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ff4829" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#26211e"/>
+      <stop offset="100%" stop-color="#151210"/>
+    </linearGradient>
+    <linearGradient id="folderGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff4829" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#1c1715" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#ff4829" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Base Dark Ink Canvas -->
+  <rect width="1200" height="460" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="460" rx="18" fill="url(#accentGlow)"/>
+  <rect x="1" y="1" width="1198" height="458" rx="17" stroke="#f6f4f0" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Subtle Editorial Grid Lines -->
+  <g stroke="#f6f4f0" stroke-opacity="0.04" stroke-width="1">
+    <line x1="64" y1="0" x2="64" y2="460"/>
+    <line x1="700" y1="0" x2="700" y2="460"/>
+    <line x1="0" y1="74" x2="1200" y2="74"/>
+    <line x1="0" y1="392" x2="1200" y2="392"/>
+  </g>
+
+  <!-- Top Bar Metadata -->
+  <circle cx="76" cy="40" r="4.5" fill="#ff4829"/>
+  <text x="92" y="44" fill="#f6f4f0" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="2.2">
+    BENGALURU, IN  ·  FULL-STACK DEVELOPER  ·  B.E. ISE 2027
+  </text>
+  <rect x="980" y="25" width="156" height="30" rx="15" fill="#f6f4f0" fill-opacity="0.06" stroke="#f6f4f0" stroke-opacity="0.2"/>
+  <text x="1044" y="44" text-anchor="middle" fill="#f6f4f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6">
+    PORTFOLIO
+  </text>
+  <circle cx="1118" cy="40" r="9" fill="#ff4829"/>
+  <path d="M1115 43 L1121 37 M1116 37 H1121 V42" stroke="#f6f4f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Giant Editorial Display Name -->
+  <text x="64" y="182" fill="#ff4829" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="96" font-weight="900" letter-spacing="-2">
+    ROSHAN
+  </text>
+  <text x="64" y="274" fill="#f6f4f0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="-2">
+    GOWDA S
+  </text>
+
+  <!-- Accent Rule & Bio -->
+  <rect x="66" y="298" width="56" height="3" fill="#ff4829"/>
+  <text x="66" y="330" fill="#f6f4f0" fill-opacity="0.82" font-family="Figtree, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="400">
+    React.js · Next.js · Node.js · Express · MongoDB · PostgreSQL · WebGL2
+  </text>
+  <text x="66" y="356" fill="#77716e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">
+    3D INTERACTIVE SHOWCASE  ·  SCROLL COMIC  ·  HELIX RIBBON  ·  ARC GALLERY
+  </text>
+
+  <!-- 3D Isometric Objects Cluster (Right Side) -->
+  <!-- 1. Back Frosted Folder (Tilted) -->
+  <g transform="translate(865, 112) rotate(7)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="190" height="246" rx="10" fill="url(#folderGrad)" stroke="#ff4829" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="0" y="0" width="14" height="246" rx="3" fill="#f6f4f0" fill-opacity="0.22"/>
+    <rect x="190" y="128" width="10" height="58" rx="4" fill="#ff4829" fill-opacity="0.8"/>
+    <text x="28" y="88" fill="#f6f4f0" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="900" letter-spacing="2">EXPERIENCE</text>
+    <text x="28" y="108" fill="#f6f4f0" fill-opacity="0.7" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.8">COGNIFYZ · TORIIMINDS</text>
+    <text x="28" y="226" fill="#f6f4f0" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1.5">OPEN FILE</text>
+  </g>
+
+  <!-- 2. 3D Floating Card (Middle Left of Cluster) -->
+  <g transform="translate(745, 224) rotate(-8)" filter="url(#softShadow)">
+    <rect x="0" y="4" width="214" height="134" rx="14" fill="#77716e"/>
+    <rect x="0" y="0" width="214" height="134" rx="14" fill="url(#cardGrad)" stroke="#f6f4f0" stroke-opacity="0.25" stroke-width="1.2"/>
+    <rect x="18" y="18" width="24" height="18" rx="4" fill="#f6f4f0" fill-opacity="0.85"/>
+    <rect x="148" y="16" width="48" height="20" rx="10" fill="#171412" stroke="#ff4829" stroke-opacity="0.7"/>
+    <text x="172" y="29" text-anchor="middle" fill="#ff4829" font-family="ui-monospace, monospace" font-size="9" font-weight="600">MERN</text>
+    <text x="18" y="84" fill="#f6f4f0" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.4">2025 — 2027</text>
+    <text x="18" y="106" fill="#f6f4f0" font-family="Inter, ui-sans-serif, sans-serif" font-size="15" font-weight="900" letter-spacing="-0.4">COLLABSPACE</text>
+  </g>
+
+  <!-- 3. 3D Hardcover Book (Foreground Right) -->
+  <g transform="translate(972, 198) rotate(-4)" filter="url(#softShadow)">
+    <!-- Book Spine -->
+    <polygon points="0,8 22,0 22,158 0,166" fill="#ff4829"/>
+    <!-- Page Edges -->
+    <polygon points="22,0 132,10 132,164 22,158" fill="#efe9df"/>
+    <!-- Front Cover -->
+    <polygon points="22,4 136,14 136,168 22,160" fill="#fbf9f5" stroke="#171412" stroke-width="1.2"/>
+    <circle cx="80" cy="84" r="24" fill="#ff4829" fill-opacity="0.18"/>
+    <circle cx="80" cy="84" r="14" fill="#ff4829"/>
+    <text x="34" y="34" fill="#171412" font-family="Inter, ui-sans-serif, sans-serif" font-size="12" font-weight="900" letter-spacing="0.5">LETTER TO</text>
+    <text x="34" y="49" fill="#171412" font-family="Inter, ui-sans-serif, sans-serif" font-size="12" font-weight="900" letter-spacing="0.5">TOMORROW</text>
+    <text x="34" y="144" fill="#77716e" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1.4">ROSHAN GOWDA</text>
+  </g>
+
+  <!-- Bottom Footer Strip -->
+  <text x="66" y="426" fill="#f6f4f0" fill-opacity="0.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.6">
+    NEXT.JS 16  ·  REACT 19  ·  TYPESCRIPT  ·  TAILWIND CSS V4  ·  MOTION  ·  GSAP
+  </text>
+  <text x="1136" y="426" text-anchor="end" fill="#ff4829" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.6">
+    0243roshan@gmail.com
+  </text>
+</svg>

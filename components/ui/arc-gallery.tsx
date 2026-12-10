@@ -35,6 +35,8 @@ type Props = {
   captionWeight?: number;
   /** Called when a panel without href (or any panel) is clicked. */
   onItemClick?: (item: ArcItem, index: number) => void;
+  /** Whether vertical wheel events over the section drive the horizontal strip. */
+  captureVerticalWheel?: boolean;
   /** The round button that follows the pointer over a panel. Leave it out for none. */
   cursor?: ReactNode;
   /** Layers inside the screen, under the strip: a background, a heading. */
@@ -140,6 +142,7 @@ export function ArcGallery({
   titleWeight = 500,
   captionWeight = 400,
   onItemClick,
+  captureVerticalWheel = true,
   cursor,
   children,
   className = "",
@@ -518,9 +521,11 @@ export function ArcGallery({
     };
     const onWheel = (e: WheelEvent) => {
       if (reduced) return;
+      const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!captureVerticalWheel && !isHorizontal) return;
       e.preventDefault();
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
-      const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * unit;
+      const d = (isHorizontal ? e.deltaX : e.deltaY) * unit;
       drag.vel = 0;
       drag.off += (d / Math.max(1, size.w + gap)) * 0.9;
       wake();
@@ -557,7 +562,7 @@ export function ArcGallery({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [items, accent, ink, titleWeight, captionWeight, ratio]);
+  }, [items, accent, ink, titleWeight, captionWeight, ratio, captureVerticalWheel]);
 
   return (
     <section className={`relative ${className}`}>

@@ -67,7 +67,7 @@ const CERTIFICATES: ArcItem[] = [
   },
 ]
 
-export function CertificatesGallery() {
+export function CertificatesGallery({ captureVerticalWheel = true }: { captureVerticalWheel?: boolean }) {
   const [selected, setSelected] = useState<ArcItem | null>(null)
 
   useEffect(() => {
@@ -92,6 +92,7 @@ export function CertificatesGallery() {
         ink="#77716e"
         titleWeight={700}
         captionWeight={400}
+        captureVerticalWheel={captureVerticalWheel}
         className="bg-[#f6f4f0] font-sans text-[#171412]"
         onItemClick={(item) => setSelected(item)}
         cursor={
@@ -137,7 +138,7 @@ export function CertificatesGallery() {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close certificate preview"
-                className="grid size-9 shrink-0 place-items-center rounded-full border border-[#171412]/15 text-[#171412] transition-colors hover:border-[#ff4829] hover:text-[#ff4829]"
+                className="grid size-11 shrink-0 place-items-center rounded-full border border-[#171412]/15 text-[#171412] transition-colors hover:border-[#ff4829] hover:text-[#ff4829]"
               >
                 <XIcon className="size-4" />
               </button>
