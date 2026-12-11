@@ -1,9 +1,12 @@
 import Elias from '@/components/ui/elias-author-hero'
+import BusinessCard from '@/components/ui/holographic-business-card'
 import { Component as CardCarousel3D } from '@/components/ui/3d-card-carousel'
 import FrostedFolderLookbook, { type FolderSheet } from '@/components/ui/frosted-folder-lookbook'
-import HelixRibbonHero, { type HelixProject } from '@/components/ui/helix-ribbon-hero'
+import { ProjectsHelixSection } from '@/components/projects-helix-section'
+import { CornerSocialDock } from '@/components/corner-social-dock'
 import { InkwellScrollComic } from '@/components/ui/inkwell-scroll-comic'
 import { CertificatesGallery } from '@/components/certificates-gallery'
+import { SkillsSection } from '@/components/skills-section'
 
 const EXPERIENCE_SHEETS: FolderSheet[] = [
   {
@@ -36,21 +39,6 @@ const EXPERIENCE_SHEETS: FolderSheet[] = [
   },
 ]
 
-const HELIX_PROJECTS: HelixProject[] = [
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-01.webp', title: 'CollabSpace' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-02.webp', title: 'Community Resource Sharing' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-03.webp', title: 'AI-PetCare' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-04.webp', title: 'React UI Library (npm)' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-05.webp', title: 'Cognifyz Web Suite' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-06.webp', title: 'ToriiMinds MERN Apps' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-07.webp', title: 'Sprint Kanban & Chat' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-08.webp', title: '10 RESTful APIs' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-09.webp', title: 'PostgreSQL RLS' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-10.webp', title: 'Pet Health UI' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-11.webp', title: 'npm Open Source' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-12.webp', title: 'AI-Assisted Dev' },
-]
-
 export default function Home() {
   return (
     <>
@@ -75,60 +63,7 @@ export default function Home() {
           description:
             'Information Science & Engineering undergrad skilled in React.js, Node.js, Express.js, MongoDB, and PostgreSQL. Published an open-source React library on npm.',
         }}
-        books={[
-          {
-            label: 'Experience · Dec 2025 – Jan 2026',
-            title: 'Cognifyz Technologies',
-            coverLines: ['Cognifyz', 'Frontend', 'Intern'],
-            topics: ['HTML5 / CSS3', 'JavaScript'],
-            art: 'sunrise',
-            colors: { cover: '#171412', type: '#f6f4f0', spine: '#ff4829' },
-            chapter: 'Internship',
-            chapterTitle: 'Frontend Dev',
-            text: 'Developed and deployed 5+ responsive web interfaces and reduced cross-browser layout inconsistencies by 20%.',
-          },
-          {
-            label: 'Trainee · 2026',
-            title: 'ToriiMinds',
-            coverLines: ['ToriiMinds', 'Full-Stack', 'Trainee'],
-            topics: ['MERN Stack', 'AI Workflows'],
-            art: 'lamp',
-            colors: { cover: '#233229', type: '#f6f4f0', spine: '#ff4829' },
-            chapter: 'Engineering',
-            chapterTitle: 'Full-Stack',
-            text: 'Built 5 responsive full-stack web apps with React.js, Node.js, Express.js & MongoDB, boosting dev speed by 35%.',
-          },
-          {
-            label: 'Education · Expected 2027',
-            title: 'NCET Bengaluru',
-            coverLines: ['B.E. Info', 'Science &', 'Engineering'],
-            topics: ['DSA', 'DBMS', 'UX Design'],
-            art: 'path',
-            colors: { cover: '#2a2238', type: '#f6f4f0', spine: '#ff4829' },
-            chapter: 'Nagarjuna College',
-            chapterTitle: 'B.E. 2027',
-            text: 'Coursework in Data Structures, OOP, DBMS, Computer Networks, Machine Learning, and UX Design.',
-          },
-        ]}
-        bookCard={{
-          href: '#projects',
-          open: 'Open',
-          close: 'Close and show next',
-          folio: '01',
-        }}
-        letter={{
-          eyebrow: 'Note from Bengaluru',
-          greeting: 'Hello,',
-          stamp: '2027\nGrad',
-          postmark: 'Bengaluru',
-          seal: 'RG',
-          sealing: 'Ready for',
-          messages: [
-            'Full-stack developer skilled in React.js, Node.js, Express.js, MongoDB, and PostgreSQL.',
-            'Published an open-source React component library on npm and shipped 10+ responsive web apps.',
-          ],
-          counter: 'Note',
-        }}
+        padSlot={<BusinessCard effect='shards' intensity={0.28} width='min(360px, 100%)' />}
       />
 
       <section id="about" aria-label="About Roshan Gowda S">
@@ -146,24 +81,11 @@ export default function Home() {
       </section>
 
       <section id="projects" aria-label="Projects">
-        <HelixRibbonHero
-          greeting="Selected"
-          name="Projects"
-          portrait="/images/roshan-face.png"
-          portraitAlt="Portrait of Roshan Gowda S"
-          projects={HELIX_PROJECTS}
-          showNav={false}
-          count="( 06 projects )"
-          bio="Full-stack MERN, real-time collaboration, and open-source React UI work by Roshan Gowda S."
-          scrollHint="Scroll to spin"
-          background="#f6f4f0"
-          foreground="#171412"
-          fontHref={null}
-        />
+        <ProjectsHelixSection />
       </section>
 
       <section id="experience" aria-label="Experience" className="grid grid-cols-1 bg-[#171412] lg:grid-cols-2">
-        <div className="h-[75svh] border-b border-[#f6f4f0]/10 lg:h-[100svh] lg:border-r lg:border-b-0">
+        <div className="h-[75svh] lg:h-[100svh]">
           <CardCarousel3D />
         </div>
         <div className="h-[85svh] lg:h-[100svh]">
@@ -186,6 +108,10 @@ export default function Home() {
 
       <section id="certificates" aria-label="Certificates" className="border-t border-[#171412]/10 bg-[#f6f4f0]">
         <CertificatesGallery />
+      </section>
+
+      <section id="skills" aria-label="Technical Skills" className="border-t border-[#171412]/10 bg-[#f6f4f0]">
+        <SkillsSection />
       </section>
 
       <footer
@@ -215,6 +141,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <CornerSocialDock />
     </>
   )
 }

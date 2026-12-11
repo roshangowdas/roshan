@@ -51,6 +51,8 @@ export interface HelixRibbonHeroProps {
   autoPlay?: boolean
   /** Google Fonts stylesheet, or null to bring your own. */
   fontHref?: string | null
+  /** Optional callback when a project card in the closing grid is clicked. */
+  onProjectClick?: (project: HelixProject, index: number) => void
   className?: string
 }
 
@@ -164,6 +166,10 @@ const CSS = [
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#ff4829}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
   ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
+  ".hrh-card[data-clickable=true]{cursor:pointer}",
+  ".hrh-card[data-clickable=true]:focus-visible{outline:2px solid #ff4829;outline-offset:6px;border-radius:12px}",
+  ".hrh-card[data-clickable=true] .hrh-card-img{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1)}",
+  ".hrh-card[data-clickable=true]:hover .hrh-card-img{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(23,20,18,0.45)}",
   ".hrh-card-img{position:relative;overflow:hidden;border-radius:10px;background:#efe9df;box-shadow:0 18px 40px -20px rgba(23,20,18,0.35)}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
   ".hrh-cap{display:flex;justify-content:space-between;gap:6px;padding-top:10px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:clamp(10px,2.6vw,12px);font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}",
@@ -196,6 +202,7 @@ export default function HelixRibbonHero({
   foreground = "#171412",
   autoPlay = false,
   fontHref = FONT_HREF,
+  onProjectClick,
   className,
 }: HelixRibbonHeroProps) {
   const rootRef = React.useRef(null as HTMLElement | null)
@@ -579,7 +586,25 @@ export default function HelixRibbonHero({
 
         <div ref={gridRef} className="hrh-grid">
           {tiles.map((tile, i) => (
-            <div key={tile.title + i} className="hrh-card">
+            <div
+              key={tile.title + i}
+              className="hrh-card"
+              data-clickable={onProjectClick ? "true" : undefined}
+              role={onProjectClick ? "button" : undefined}
+              tabIndex={onProjectClick ? 0 : undefined}
+              aria-label={onProjectClick ? `Inspect ${tile.title}` : undefined}
+              onClick={onProjectClick ? () => onProjectClick(tile, i) : undefined}
+              onKeyDown={
+                onProjectClick
+                  ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault()
+                        onProjectClick(tile, i)
+                      }
+                    }
+                  : undefined
+              }
+            >
               <div className="hrh-card-img">
                 <img src={tile.src} alt={tile.title} />
               </div>

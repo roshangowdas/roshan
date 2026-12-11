@@ -14,7 +14,7 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon, XIcon } from 'lucide-react'
@@ -141,6 +141,8 @@ export interface EliasProps {
   bookCard?: { href: string; open: string; close: string; folio: string }
   /** The self-writing letter to tomorrow; omit to hide it */
   letter?: EliasLetter
+  /** Optional custom node rendered in the letter/pad slot instead of the letter */
+  padSlot?: ReactNode
   /** Social links at the bottom. Default: none */
   socialLinks?: EliasSocialLink[]
   /** Overrides for the motion dials (delays, depth, timings). Default: the original design values */
@@ -198,6 +200,7 @@ interface EliasContextValue {
   BOOKS: EliasBook[]
   BOOK_CARD: { href: string; open: string; close: string; folio: string }
   LETTER: EliasLetter
+  PAD_SLOT: ReactNode | undefined
   SOCIAL_LINKS: EliasSocialLink[]
   MOTION: EliasMotion
   SPLASH: EliasSplash
@@ -1683,7 +1686,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
  */
 const HeroSection = () => {
   // Context
-  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
+  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, PAD_SLOT, REDUCED } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1891,7 +1894,13 @@ const HeroSection = () => {
 
             <AuthorIntro />
             <OnScreenContext.Provider value={onScreen}>
-              {letter.messages.length > 0 && <TomorrowLetter />}
+              {PAD_SLOT ? (
+                <div className='ea-pad z-10'>
+                  <div className='ea-pad-inner flex items-center justify-center lg:justify-end'>{PAD_SLOT}</div>
+                </div>
+              ) : (
+                letter.messages.length > 0 && <TomorrowLetter />
+              )}
               {BOOKS.length > 0 && <FeaturedBook />}
             </OnScreenContext.Provider>
             <SocialLinks />
@@ -3370,6 +3379,7 @@ const Elias = ({
   books = [],
   bookCard = { href: '#', open: 'Open', close: 'Close and show the next book', folio: '1' },
   letter,
+  padSlot,
   socialLinks = [],
   motion,
   splash,
@@ -3387,6 +3397,7 @@ const Elias = ({
     BOOKS: books,
     BOOK_CARD: bookCard,
     LETTER: letter ?? EMPTY_LETTER,
+    PAD_SLOT: padSlot,
     SOCIAL_LINKS: socialLinks,
     MOTION: {
       ...DEFAULT_MOTION,

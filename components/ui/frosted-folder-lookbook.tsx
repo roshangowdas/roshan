@@ -82,12 +82,16 @@ function layoutFor(W: number, H: number, n: number) {
     120,
     Math.round(
       compact
-        ? Math.min(areaH / 1.14, (W - g * 2) / 1.1 / ASPECT)
-        : Math.min(areaH / 1.3, H * 0.66, (W / 2 - g) / 1.23 / ASPECT),
+        ? Math.min(areaH * 0.64, H * 0.5, (W - g * 2) * 0.66 / ASPECT)
+        : Math.min(areaH * 0.62, H * 0.5, (W - g * 2) / 2.05 / ASPECT),
     ),
   )
   const fw = Math.round(fh * ASPECT)
-  const closed = { x: W / 2 - fw / 2, y: cy - fh / 2 }
+  const bcW = fw * (compact ? 0.24 : 0.27)
+  const closed = {
+    x: W / 2 - fw / 2,
+    y: cy - fh / 2,
+  }
   const cols = compact ? 2 : Math.max(1, n)
   const rows = Math.ceil(Math.max(1, n) / cols)
   const gap = Math.max(12, Math.round(fw * 0.06))
@@ -111,12 +115,11 @@ function layoutFor(W: number, H: number, n: number) {
       r: compact ? SPREAD_R[i % 4] * 0.5 : SPREAD_R[i % 4],
     })
   }
-  const bcW = fw * (compact ? 0.24 : 0.27)
   const jaw = { x: closed.x + fw - (bcW * 8) / 120, y: closed.y + fh * 0.415 }
   const hintTop = H - vp - HINT_H
   const rest = compact
-    ? { x: W / 2 + fw * 0.3, y: closed.y + fh + (hintTop - closed.y - fh) * 0.52, r: -16 }
-    : { x: jaw.x + fw * 0.43 + bcW * 0.92, y: closed.y + fh * 0.97, r: 18 }
+    ? { x: Math.min(W - bcW - g * 0.5, W / 2 + fw * 0.3), y: closed.y + fh + (hintTop - closed.y - fh) * 0.52, r: -16 }
+    : { x: Math.min(W - bcW - g * 0.5, jaw.x + fw * 0.43 + bcW * 0.92), y: closed.y + fh * 0.97, r: 18 }
   const via = compact
     ? { x: jaw.x + bcW * 0.55, y: jaw.y + (rest.y - jaw.y) * 0.35 }
     : { x: jaw.x + (rest.x - jaw.x) * 0.85, y: jaw.y }
@@ -183,7 +186,10 @@ function pose(L: Layout, S: Motion, lift: number) {
   const angle = clamp01(S.cover) * 180
   const cos = Math.cos((angle * Math.PI) / 180)
   const leftEdge = L.compact ? 0 : Math.min(0, SPINE * L.fw + (1 - SPINE) * L.fw * cos)
-  const bx = L.W / 2 - (leftEdge + L.fw) / 2
+  const openT = clamp01(S.cover)
+  const closedBx = L.compact ? L.W / 2 - L.fw / 2 : L.closed.x
+  const openBx = Math.max(L.g * 0.5 - leftEdge, Math.min(L.W - L.fw - L.g * 0.5, L.W / 2 - (leftEdge + L.fw) / 2))
+  const bx = closedBx + (openBx - closedBx) * openT
   const by = L.closed.y
   const prints = []
   for (let i = 0; i < L.n; i++) {
@@ -247,12 +253,12 @@ const CSS =
   ";opacity:.11;mix-blend-mode:overlay;pointer-events:none}" +
   ".ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(255,244,240,var(--ffl-fl)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx) var(--ffl-ly),rgba(255,244,240,.22),rgba(255,244,240,.05) 46%,transparent 70%)}" +
   ".ffl-face{position:absolute;inset:0}" +
-  ".ffl-head{position:absolute;left:13.5%;top:30.5%;display:grid;row-gap:.9em;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:var(--ffl-s);letter-spacing:.26em;line-height:1;color:rgba(246,244,240,.84)}" +
-  ".ffl-title{margin:0 0 .25em;font-family:'Inter',ui-sans-serif,system-ui,sans-serif;font-size:var(--ffl-t);font-weight:900;letter-spacing:.14em;color:#f6f4f0}" +
+  ".ffl-head{position:absolute;left:12%;right:8%;top:28%;display:grid;row-gap:.75em;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:var(--ffl-s);letter-spacing:.15em;line-height:1.35;color:rgba(246,244,240,.84)}" +
+  ".ffl-title{margin:0 0 .25em;font-family:'Inter',ui-sans-serif,system-ui,sans-serif;font-size:var(--ffl-t);font-weight:900;letter-spacing:.12em;line-height:1.1;color:#f6f4f0}" +
   ".ffl-head p{margin:0}" +
-  ".ffl-foot{position:absolute;left:13.5%;right:8%;bottom:4.2%;display:flex;align-items:center;justify-content:space-between;gap:6%}" +
-  ".ffl-foot p{margin:0;flex:none;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:var(--ffl-s);letter-spacing:.24em;line-height:1;color:rgba(246,244,240,.78)}" +
-  ".ffl-mark{flex:0 1 54%;min-width:0;height:auto;display:block;overflow:visible}" +
+  ".ffl-foot{position:absolute;left:10.5%;right:7%;bottom:4.5%;display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+  ".ffl-foot p{margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:calc(var(--ffl-s) * 0.9);letter-spacing:.08em;line-height:1.2;color:rgba(246,244,240,.78)}" +
+  ".ffl-mark{flex:0 0 auto;width:24%;max-width:72px;min-width:0;height:auto;display:block;overflow:visible}" +
   ".ffl-spine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:3px 0 0 3px;pointer-events:none;background:linear-gradient(90deg,rgba(246,244,240,.92),rgba(255,190,175,.62) 30%,rgba(246,244,240,.74) 34%,rgba(255,130,105,.5) 63%,rgba(246,244,240,.6) 67%,rgba(255,72,41,.36));box-shadow:inset 1px 0 0 rgba(255,255,255,.8),-10px 0 26px -12px rgba(255,72,41,.35)}" +
   ".ffl-pclip{position:absolute;left:5.6%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}" +
   ".ffl-bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}" +
