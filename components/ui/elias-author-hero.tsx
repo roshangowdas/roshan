@@ -888,7 +888,7 @@ const HeroNavbar = () => {
 
         <a
           href={BRAND.href}
-          className='ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'
+          className='ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[0.04em] uppercase'
         >
           <m.span
             className='block'
@@ -945,7 +945,7 @@ const HeroNavbar = () => {
           className='fixed inset-0 z-50 flex flex-col justify-between bg-ea-page px-5 py-6 text-ea-ink sm:hidden'
         >
           <div className='flex items-center justify-between'>
-            <span className='font-ea-display text-2xl font-black tracking-[-0.045em] uppercase text-ea-accent'>
+            <span className='font-ea-display text-2xl font-black tracking-[0.04em] uppercase text-ea-accent'>
               {BRAND.name}
             </span>
             <button
@@ -966,7 +966,7 @@ const HeroNavbar = () => {
                   onClick={() => setMenuOpen(false)}
                   aria-current={link.active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-12 items-center justify-between border-b border-ea-ink/10 py-3 font-ea-display text-3xl font-black tracking-[-0.02em] uppercase transition-colors hover:text-ea-accent',
+                    'flex min-h-12 items-center justify-between border-b border-ea-ink/10 py-3 font-ea-display text-3xl font-black tracking-[0.03em] uppercase transition-colors hover:text-ea-accent',
                     link.active ? 'text-ea-accent' : 'text-ea-ink'
                   )}
                 >
@@ -1926,9 +1926,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   --color-ea-muted: #77716e;
   --color-ea-paper: #efe9df;
 
-  --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-ea-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-ea-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  --font-ea-display: 'Gang of Three', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ea-sans: 'Gang of Three', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-ea-mono: 'Gang of Three', 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
 }
 
 /* The utilities the block's @theme generated (bg-ea-page, text-ea-ink, font-ea-display, ...), defined here because the host's Tailwind does not know these tokens */
@@ -2451,7 +2451,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-intro-headline {
   font-size: 24px;
   line-height: 1.14;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.03em;
   margin-bottom: 22px;
 }
 
@@ -3311,7 +3311,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   font-size: 8cqh;
   font-weight: 900;
   line-height: 0.95;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -3319,7 +3319,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   font-size: 9.6cqh;
   font-weight: 900;
   line-height: 0.92;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 

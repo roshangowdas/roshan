@@ -1,8 +1,8 @@
 import Elias from '@/components/ui/elias-author-hero'
 import BusinessCard from '@/components/ui/holographic-business-card'
-import { Component as CardCarousel3D } from '@/components/ui/3d-card-carousel'
 import FrostedFolderLookbook, { type FolderSheet } from '@/components/ui/frosted-folder-lookbook'
 import { ProjectsHelixSection } from '@/components/projects-helix-section'
+import { ContactSection } from '@/components/contact-section'
 import { CornerSocialDock } from '@/components/corner-social-dock'
 import { InkwellScrollComic } from '@/components/ui/inkwell-scroll-comic'
 import { CertificatesGallery } from '@/components/certificates-gallery'
@@ -10,7 +10,7 @@ import { SkillsSection } from '@/components/skills-section'
 
 const EXPERIENCE_SHEETS: FolderSheet[] = [
   {
-    image: '/certificates/cognifyz-internship.jpg',
+    image: '/images/cognifyz-internship.jpg',
     alt: 'Cognifyz Technologies Internship Completion Certificate',
     code: 'Dec 25 – Jan 26',
     title: 'Cognifyz Tech',
@@ -54,7 +54,7 @@ export default function Home() {
             { label: 'Certificates', href: '#certificates' },
           ],
         }}
-        navCta={{ label: 'Contact', href: 'mailto:0243roshan@gmail.com' }}
+        navCta={{ label: 'Contact', href: '#contact' }}
         navStatus={{ label: 'Bengaluru, IN', detail: 'Open to Software Developer Roles' }}
         name={{ first: 'Roshan', last: 'Gowda' }}
         intro={{
@@ -70,7 +70,7 @@ export default function Home() {
         <InkwellScrollComic
           scrollMode="window"
           height="100svh"
-          name="Roshan Gowda S"
+          name="Roshan Gowda"
           captions={[
             'Chapter I. Every build starts in Bengaluru with a blank editor and a problem to solve.',
             'From HTML5, CSS3, and JavaScript to full-stack MERN and real-time apps.',
@@ -84,10 +84,7 @@ export default function Home() {
         <ProjectsHelixSection />
       </section>
 
-      <section id="experience" aria-label="Experience" className="grid grid-cols-1 bg-[#171412] lg:grid-cols-2">
-        <div className="h-[75svh] lg:h-[100svh]">
-          <CardCarousel3D />
-        </div>
+      <section id="experience" aria-label="Experience" className="bg-[#171412]">
         <div className="h-[85svh] lg:h-[100svh]">
           <FrostedFolderLookbook
             title="Experience"
@@ -114,13 +111,16 @@ export default function Home() {
         <SkillsSection />
       </section>
 
+      <section id="contact" aria-label="Contact" className="border-t border-[#171412]/10 bg-[#f6f4f0]">
+        <ContactSection />
+      </section>
+
       <footer
-        id="contact"
         className="w-full border-t border-[#171412]/10 bg-[#171412] py-12 text-[#f6f4f0]"
       >
         <div className="mx-auto flex w-[min(100%-32px,1440px)] flex-col items-start justify-between gap-6 sm:w-[min(100%-48px,1440px)] sm:flex-row sm:items-center lg:w-[min(100%-80px,1440px)]">
           <div>
-            <p className="font-display text-2xl font-black tracking-[-0.02em] uppercase">Roshan Gowda S</p>
+            <p className="font-display text-2xl font-black tracking-[0.04em] uppercase">Roshan Gowda S</p>
             <p className="mt-1 font-mono text-[12px] text-[#f6f4f0]/70">
               Bengaluru, Karnataka, India · +91 6366309511
             </p>

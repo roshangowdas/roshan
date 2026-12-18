@@ -17,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@900&display=swap"
         />
+        <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/gang-of-three" />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-[#f6f4f0] text-[#171412]">{children}</body>
     </html>

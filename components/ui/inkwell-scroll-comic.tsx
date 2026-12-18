@@ -48,9 +48,9 @@ const RED = "#ff4829"
 const CREAM = "#f6f4f0"
 
 const FONT_HREF = "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@900&display=swap"
-const SERIF = "'Inter', ui-sans-serif, system-ui, sans-serif"
-const TYPE = "'IBM Plex Mono', ui-monospace, 'Courier New', monospace"
-const SANS = "'Figtree', ui-sans-serif, system-ui, sans-serif"
+const SERIF = "'Gang of Three', 'Inter', ui-sans-serif, system-ui, sans-serif"
+const TYPE = "'Gang of Three', 'IBM Plex Mono', ui-monospace, 'Courier New', monospace"
+const SANS = "'Gang of Three', 'Figtree', ui-sans-serif, system-ui, sans-serif"
 const IMG = "https://kedhar-components.pages.dev/inkwell-scroll-comic/"
 
 const DEFAULT_CAPTIONS = [
@@ -135,11 +135,12 @@ const ISC_CSS = `
 .isc-cap .isc-ghost { visibility: hidden; }
 .isc-caret { display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: var(--isc-ochre); animation: isc-blink 0.9s steps(1) infinite; }
 @keyframes isc-blink { 50% { opacity: 0; } }
-.isc-title { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; font-family: var(--isc-serif); font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: -0.02em; color: var(--isc-cream); white-space: nowrap; }
-.isc-title-ch { display: inline-block; }
+.isc-title { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; display: inline-flex; align-items: center; gap: 0.06em; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-weight: 900; text-transform: none; line-height: 0.9; letter-spacing: 0; color: var(--isc-cream); white-space: nowrap; }
+.isc-title-ch { display: inline-flex; align-items: center; justify-content: center; white-space: pre; }
+.isc-title-tile { background: linear-gradient(165deg, #f3efe7 0%, #ded8cc 100%); color: #171412; padding: 0.08em 0.14em; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); border: 1px solid rgba(23, 20, 18, 0.15); }
 .isc-disc { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--isc-red); z-index: 40; pointer-events: none; }
 .isc-outro { position: absolute; left: 0; right: 0; z-index: 50; margin: 0; padding: 0 var(--isc-g); text-align: center; color: var(--isc-cream); }
-.isc-outro-t { display: block; font-family: var(--isc-serif); font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+.isc-outro-t { display: block; font-family: var(--isc-serif); font-weight: 900; line-height: 1.02; letter-spacing: 0.03em; }
 .isc-outro-s { display: block; margin-top: 18px; font-family: var(--isc-type); font-size: 14px; opacity: 0.85; }
 .isc-hint { position: absolute; left: 50%; bottom: 18px; z-index: 30; transform: translateX(-50%); font-family: var(--isc-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #77716e; }
 .isc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -428,9 +429,26 @@ export function InkwellScrollComic({
                   <img className="isc-img" src={assets + "panel-walk.webp"} alt="" style={{ maxWidth: "none", left: 0, top: 0 }} />
                 </div>
                 <h2 className="isc-title" aria-label={name}>
-                  {Array.from(name).map((c, i) => (
-                    <span key={i} className="isc-title-ch" aria-hidden="true" style={{ opacity: 0 }}>{c}</span>
-                  ))}
+                  {Array.from(name).map((c, i) => {
+                    const isSpace = c === " "
+                    const tilts = [-3.5, 2.2, -1.8, 3.1, -2.4, 1.9, -3.0, 2.6, -1.5, 3.4, -2.1, 1.6]
+                    const tilt = isSpace ? 0 : tilts[i % tilts.length]
+                    const displayChar = isSpace ? "\u00A0" : (i % 3 === 0 ? c.toLowerCase() : c.toUpperCase())
+                    return (
+                      <span
+                        key={i}
+                        className={"isc-title-ch" + (isSpace ? "" : " isc-title-tile")}
+                        aria-hidden="true"
+                        style={{
+                          opacity: 0,
+                          width: isSpace ? "0.28em" : undefined,
+                          transform: isSpace ? undefined : `rotate(${tilt}deg)`,
+                        }}
+                      >
+                        {displayChar}
+                      </span>
+                    )
+                  })}
                 </h2>
               </div>
               <div className="isc-inset" data-isc-hand="" style={{ visibility: "hidden" }}>

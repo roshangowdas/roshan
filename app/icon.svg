@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#171412" />
+  <text
+    x="32"
+    y="44"
+    text-anchor="middle"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="38"
+    font-weight="900"
+    fill="#f6f4f0"
+  >R</text>
+</svg>

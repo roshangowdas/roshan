@@ -14,7 +14,7 @@ const RenderTarget = {
 // Delivered by Originkit · stack: framer
 // Paste into a Framer code component. Property controls included.
 import * as React from "react"
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 const DEFAULT_IMAGE = {"src":"https://images.unsplash.com/photo-1518725522904-4b3939358342?auto=format&fit=crop&w=1200&q=80","alt":"Portrait of a man in a pale T-shirt at golden hour"}
 
 /** Tuning values. Stripped at publish; the tuned values are baked in here. */
@@ -249,7 +249,13 @@ function Portrait({ uid }: { uid: string }) {
             {FLOWERS.map((f, i) => (
                 <g key={i} transform={`translate(${f.x} ${f.y})`}>
                     {[0, 1, 2, 3, 4].map((k) => (
-                        <circle key={k} cx={Math.cos((k / 5) * Math.PI * 2) * 3} cy={Math.sin((k / 5) * Math.PI * 2) * 3} r="2.6" fill={f.c} />
+                        <circle
+                            key={k}
+                            cx={Number((Math.cos((k / 5) * Math.PI * 2) * 3).toFixed(4))}
+                            cy={Number((Math.sin((k / 5) * Math.PI * 2) * 3).toFixed(4))}
+                            r="2.6"
+                            fill={f.c}
+                        />
                     ))}
                     <circle r="1.7" fill="#F2C94C" />
                 </g>
@@ -396,12 +402,12 @@ export default function StatusDotPicker(props: any) {
     const labelRefs = useRef<(HTMLDivElement | null)[]>([])
     const grainRef = useRef<HTMLDivElement>(null)
     const vigRef = useRef<HTMLDivElement>(null)
-    const uid = useRef("okav" + Math.random().toString(36).slice(2, 8)).current
+    const rawId = useId()
+    const uid = `okav-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`
 
-    const [loaded, setLoaded] = useState<Record<string, boolean>>(() => Object.fromEntries([...LOADED].map((s) => [s, true])))
-    const markLoaded = (src: string) => {
-        LOADED.add(src)
-        setLoaded((m) => (m[src] ? m : { ...m, [src]: true }))
+    const [errored, setErrored] = useState<Record<string, boolean>>({})
+    const markErrored = (src: string) => {
+        setErrored((m) => (m[src] ? m : { ...m, [src]: true }))
     }
 
     const f = { fontFamily: "Inter, system-ui, sans-serif", fontWeight: 600, letterSpacing: "-0.01em", ...(font || {}) }
@@ -555,7 +561,8 @@ export default function StatusDotPicker(props: any) {
             // ── intent: demo, pointer or still ──
             if (ptr.inside) S.idle = 0
             else S.idle += dt
-            const demoOn = !still && !ptr.inside && S.idle * 1000 >= num(adv.demoRestMs, 1200)
+            const demoRest = num(adv.demoRestMs, 1200)
+            const demoOn = !still && !ptr.inside && demoRest < 1e9 && S.idle * 1000 >= demoRest
             if (demoOn && !S.demo) {
                 S.demo = true
                 S.demoT = 0
@@ -566,9 +573,12 @@ export default function StatusDotPicker(props: any) {
             let wantOpen = S.openTarget
             let hovWant = -1
             if (still) {
-                wantOpen = true
-                hovWant = hitIdx >= 0 ? hitIdx : S.status
-                if (ptr.click && hitIdx >= 0) S.status = hitIdx
+                wantOpen = isStatic ? true : inZone
+                hovWant = hitIdx >= 0 ? hitIdx : (isStatic ? S.status : -1)
+                if (ptr.click && hitIdx >= 0) {
+                    select(hitIdx, t, adv)
+                    if (typeof P.onSelect === "function") P.onSelect(hitIdx)
+                }
             } else if (S.demo) {
                 const prev = S.demoT
                 let tt = prev + sdt
@@ -825,20 +835,20 @@ export default function StatusDotPicker(props: any) {
         >
             <div ref={avatarRef} style={{ ...layer, zIndex: 1, borderRadius: "50%", transformOrigin: "50% 50%" }}>
                 <div style={{ position: "absolute", inset: 0, borderRadius: "50%", overflow: "hidden" }}>
-                    {!(avatarSrc && loaded[avatarSrc]) && <Portrait uid={uid} />}
-                    {avatarSrc ? (
+                    {(!avatarSrc || errored[avatarSrc]) && <Portrait uid={uid} />}
+                    {avatarSrc && !errored[avatarSrc] ? (
                         <img
                             src={avatarSrc}
                             alt=""
                             draggable={false}
-                            onLoad={() => markLoaded(avatarSrc)}
+                            onError={() => markErrored(avatarSrc)}
                             style={{
                                 position: "absolute",
                                 inset: 0,
                                 width: "100%",
                                 height: "100%",
                                 objectFit: "cover",
-                                display: loaded[avatarSrc] ? "block" : "none",
+                                display: "block",
                             }}
                         />
                     ) : null}
@@ -847,7 +857,7 @@ export default function StatusDotPicker(props: any) {
             <div ref={capRef} style={{ ...layer, zIndex: 2, boxSizing: "border-box" }} />
             {[0, 1, 2].map((i) => {
                 const src = iconSrcs[i]
-                const hasUpload = !!(src && loaded[src])
+                const showCustomIcon = !!(src && !errored[src])
                 return (
                     <div
                         key={i}
@@ -874,20 +884,20 @@ export default function StatusDotPicker(props: any) {
                             }}
                             style={{ position: "relative", flex: "none" }}
                         >
-                            {!hasUpload && <StatusIcon kind={i} color={colors[i]} />}
-                            {src ? (
+                            {!showCustomIcon && <StatusIcon kind={i} color={colors[i]} />}
+                            {showCustomIcon ? (
                                 <img
                                     src={src}
                                     alt=""
                                     draggable={false}
-                                    onLoad={() => markLoaded(src)}
+                                    onError={() => markErrored(src)}
                                     style={{
                                         position: "absolute",
                                         inset: 0,
                                         width: "100%",
                                         height: "100%",
                                         objectFit: "contain",
-                                        display: hasUpload ? "block" : "none",
+                                        display: "block",
                                     }}
                                 />
                             ) : null}

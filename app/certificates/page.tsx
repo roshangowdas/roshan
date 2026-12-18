@@ -13,7 +13,7 @@ export default function CertificatesPage() {
       <header className="mx-auto flex min-h-16 w-[min(100%-32px,1440px)] flex-wrap items-center justify-between gap-3 py-2 sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)]">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center font-display text-xl font-black tracking-[-0.04em] uppercase text-[#ff4829]"
+          className="inline-flex min-h-11 items-center font-display text-xl font-black tracking-[0.04em] uppercase text-[#ff4829]"
         >
           Roshan
         </Link>

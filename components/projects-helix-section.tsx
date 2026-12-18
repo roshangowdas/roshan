@@ -14,18 +14,12 @@ interface ProjectDetail {
 }
 
 const HELIX_PROJECTS: HelixProject[] = [
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-01.webp', title: 'CollabSpace' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-02.webp', title: 'Community Resource Sharing' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-03.webp', title: 'AI-PetCare' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-04.webp', title: 'React UI Library (npm)' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-05.webp', title: 'Cognifyz Web Suite' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-06.webp', title: 'ToriiMinds MERN Apps' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-07.webp', title: 'Sprint Kanban & Chat' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-08.webp', title: '10 RESTful APIs' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-09.webp', title: 'PostgreSQL RLS' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-10.webp', title: 'Pet Health UI' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-11.webp', title: 'npm Open Source' },
-  { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-12.webp', title: 'AI-Assisted Dev' },
+  { src: '/images/collabspace.jpg', title: 'CollabSpace' },
+  { src: '/images/foodsense.jpg', title: 'FoodSense' },
+  { src: '/images/community-resource-sharing.jpg', title: 'Community Resource Sharing' },
+  { src: '/images/react-library.jpg', title: 'React UI Library (npm)' },
+  { src: '/images/plant-monitoring.jpg', title: 'Plant Monitoring' },
+  { src: '/images/ai-petcare.jpg', title: 'AI-PetCare' },
 ]
 
 const PROJECT_DETAILS: ProjectDetail[] = [
@@ -41,9 +35,22 @@ const PROJECT_DETAILS: ProjectDetail[] = [
       { value: '2026', label: 'Shipped', restOnly: true },
     ],
     scenes: [
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-01.webp', alt: 'CollabSpace workspace overview' },
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-07.webp', alt: 'Sprint Kanban board and live team chat' },
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-08.webp', alt: 'RESTful API and Socket.io event architecture' },
+      { src: '/images/collabspace.jpg', alt: 'CollabSpace workspace overview' },
+    ],
+  },
+  {
+    title: 'FoodSense',
+    subtitle: 'Smart Cafeteria & Food Waste Platform · Full-Stack',
+    synopsis:
+      'Built an end-to-end smart cafeteria solution for predicting portions, tracking consumption trends, reducing food waste, and improving water efficiency.',
+    stats: [
+      { value: 'Smart', label: 'Portions' },
+      { value: '82%', label: 'Waste Cut' },
+      { value: 'Live', label: 'Analytics' },
+      { value: '2026', label: 'Shipped', restOnly: true },
+    ],
+    scenes: [
+      { src: '/images/foodsense.jpg', alt: 'FoodSense smart cafeteria dashboard' },
     ],
   },
   {
@@ -58,31 +65,14 @@ const PROJECT_DETAILS: ProjectDetail[] = [
       { value: '2026', label: 'Shipped', restOnly: true },
     ],
     scenes: [
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-02.webp', alt: 'Community Resource Sharing platform preview' },
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-09.webp', alt: 'PostgreSQL Row-Level Security policies' },
-    ],
-  },
-  {
-    title: 'AI-PetCare',
-    subtitle: 'Intelligent Pet Health Assistant · React + AI',
-    synopsis:
-      'Designed and implemented an AI-powered pet care companion for symptom triage, vaccination reminders, and personalized wellness schedules with a clean mobile-first UI.',
-    stats: [
-      { value: 'React', label: 'UI Layer' },
-      { value: 'AI', label: 'Triage' },
-      { value: '99%', label: 'Responsive' },
-      { value: '2025', label: 'Shipped', restOnly: true },
-    ],
-    scenes: [
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-03.webp', alt: 'AI-PetCare dashboard preview' },
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-10.webp', alt: 'Pet health schedule and wellness UI' },
+      { src: '/images/community-resource-sharing.jpg', alt: 'Community Resource Sharing platform preview' },
     ],
   },
   {
     title: 'React UI Library (npm)',
-    subtitle: 'Open-Source Package · TypeScript + Tailwind CSS',
+    subtitle: 'Open-Source Package · @roshan__gowda/react-status-kit',
     synopsis:
-      'Published an accessible, tree-shakable React component library to npm with TypeScript definitions, keyboard navigation, and zero-runtime styling tokens.',
+      'Published an accessible, tree-shakable React component library (@roshan__gowda/react-status-kit) to npm with TypeScript definitions, keyboard navigation, and zero-runtime styling tokens.',
     stats: [
       { value: 'npm', label: 'Published' },
       { value: 'TS', label: 'Typed' },
@@ -90,40 +80,37 @@ const PROJECT_DETAILS: ProjectDetail[] = [
       { value: '2026', label: 'Active', restOnly: true },
     ],
     scenes: [
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-04.webp', alt: 'React UI Library showcase' },
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-11.webp', alt: 'npm open-source package documentation' },
+      { src: '/images/react-library.jpg', alt: '@roshan__gowda/react-status-kit npm package preview' },
     ],
   },
   {
-    title: 'Cognifyz Web Suite',
-    subtitle: 'Frontend Engineering Internship · Dec 2025 – Jan 2026',
+    title: 'Plant Monitoring',
+    subtitle: 'Smart Plant Care · IoT Sensors + Live Dashboard',
     synopsis:
-      'Delivered 5+ responsive web interfaces during my Frontend Development Internship at Cognifyz Technologies, reducing layout bugs by 20% through systematic CSS grid & flex refactors.',
+      'Built a real-time plant monitoring dashboard tracking soil moisture, temperature, and light levels with plant health trends and automated status alerts.',
     stats: [
-      { value: '5+ UIs', label: 'Delivered' },
-      { value: '-20%', label: 'Layout Bugs' },
-      { value: 'Intern', label: 'Role' },
-      { value: '2026', label: 'Completed', restOnly: true },
+      { value: 'Live', label: 'Sensors' },
+      { value: '68%', label: 'Moisture' },
+      { value: 'Health', label: 'Analytics' },
+      { value: '2026', label: 'Shipped', restOnly: true },
     ],
     scenes: [
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-05.webp', alt: 'Cognifyz Web Suite interface' },
-      { src: '/certificates/cognifyz-internship.jpg', alt: 'Cognifyz Technologies Internship Certificate' },
+      { src: '/images/plant-monitoring.jpg', alt: 'Plant Monitoring dashboard preview' },
     ],
   },
   {
-    title: 'ToriiMinds MERN Apps',
-    subtitle: 'Full-Stack Engineering Trainee · 2026',
+    title: 'AI-PetCare',
+    subtitle: 'Intelligent Pet Health Assistant · React + AI',
     synopsis:
-      'Architected 5 production-grade MERN applications and 10+ RESTful APIs at ToriiMinds, improving query and render performance by 35% through indexing and state optimization.',
+      'Designed and implemented an AI-powered pet care companion for symptom triage, pet profiles, care tracking, and personalized vet guidance.',
     stats: [
-      { value: '5 Apps', label: 'MERN' },
-      { value: '+35%', label: 'Speedup' },
-      { value: '10+ APIs', label: 'REST' },
-      { value: '2026', label: 'Trainee', restOnly: true },
+      { value: 'React', label: 'UI Layer' },
+      { value: 'AI', label: 'Triage' },
+      { value: '99%', label: 'Responsive' },
+      { value: '2025', label: 'Shipped', restOnly: true },
     ],
     scenes: [
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-06.webp', alt: 'ToriiMinds MERN applications showcase' },
-      { src: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-12.webp', alt: 'AI-assisted full-stack development workflow' },
+      { src: '/images/ai-petcare.jpg', alt: 'AI-PetCare companion preview' },
     ],
   },
 ]

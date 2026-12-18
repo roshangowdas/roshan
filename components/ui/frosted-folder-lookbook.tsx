@@ -226,7 +226,7 @@ const NOISE =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>\")"
 
 const CSS =
-  ".ffl-root{position:relative;overflow:hidden;width:100%;background:var(--ffl-bg);color:#f6f4f0;font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}" +
+  ".ffl-root{position:relative;overflow:hidden;width:100%;background:var(--ffl-bg);color:#f6f4f0;font-family:'Gang of Three','Figtree',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}" +
   ".ffl-root img{max-width:none}" +
   ".ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-tint) 16%,transparent),transparent 72%)}" +
   ".ffl-rig{position:absolute;inset:0;perspective:1900px}" +
@@ -240,8 +240,8 @@ const CSS =
   ".ffl-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;border-radius:2px;background:#171412}" +
   ".ffl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}" +
   ".ffl-cap{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;padding-top:var(--ffl-m);color:#171412;font-size:var(--ffl-c);line-height:1.25}" +
-  ".ffl-name{font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-  ".ffl-code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76em;letter-spacing:.12em;text-transform:uppercase;color:#ff4829;white-space:nowrap}" +
+  ".ffl-name{font-weight:600;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+  ".ffl-code{font-family:'Gang of Three','IBM Plex Mono',ui-monospace,monospace;font-size:.76em;letter-spacing:.12em;text-transform:uppercase;color:#ff4829;white-space:nowrap}" +
   ".ffl-det{grid-column:1 / -1;font-size:.84em;color:#77716e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
   ".ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(23,20,18,.14),0 26px 44px -14px rgba(0,0,0,.7)}" +
   ".ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;" +
@@ -253,16 +253,16 @@ const CSS =
   ";opacity:.11;mix-blend-mode:overlay;pointer-events:none}" +
   ".ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(255,244,240,var(--ffl-fl)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx) var(--ffl-ly),rgba(255,244,240,.22),rgba(255,244,240,.05) 46%,transparent 70%)}" +
   ".ffl-face{position:absolute;inset:0}" +
-  ".ffl-head{position:absolute;left:12%;right:8%;top:28%;display:grid;row-gap:.75em;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:var(--ffl-s);letter-spacing:.15em;line-height:1.35;color:rgba(246,244,240,.84)}" +
-  ".ffl-title{margin:0 0 .25em;font-family:'Inter',ui-sans-serif,system-ui,sans-serif;font-size:var(--ffl-t);font-weight:900;letter-spacing:.12em;line-height:1.1;color:#f6f4f0}" +
+  ".ffl-head{position:absolute;left:12%;right:8%;top:28%;display:grid;row-gap:.75em;text-transform:uppercase;font-family:'Gang of Three','IBM Plex Mono',ui-monospace,monospace;font-size:var(--ffl-s);letter-spacing:.15em;line-height:1.35;color:rgba(246,244,240,.84)}" +
+  ".ffl-title{margin:0 0 .25em;font-family:'Gang of Three','Inter',ui-sans-serif,system-ui,sans-serif;font-size:var(--ffl-t);font-weight:900;letter-spacing:.12em;line-height:1.1;color:#f6f4f0}" +
   ".ffl-head p{margin:0}" +
   ".ffl-foot{position:absolute;left:10.5%;right:7%;bottom:4.5%;display:flex;align-items:center;justify-content:space-between;gap:8px}" +
-  ".ffl-foot p{margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:calc(var(--ffl-s) * 0.9);letter-spacing:.08em;line-height:1.2;color:rgba(246,244,240,.78)}" +
+  ".ffl-foot p{margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;text-transform:uppercase;font-family:'Gang of Three','IBM Plex Mono',ui-monospace,monospace;font-size:calc(var(--ffl-s) * 0.9);letter-spacing:.08em;line-height:1.2;color:rgba(246,244,240,.78)}" +
   ".ffl-mark{flex:0 0 auto;width:24%;max-width:72px;min-width:0;height:auto;display:block;overflow:visible}" +
   ".ffl-spine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:3px 0 0 3px;pointer-events:none;background:linear-gradient(90deg,rgba(246,244,240,.92),rgba(255,190,175,.62) 30%,rgba(246,244,240,.74) 34%,rgba(255,130,105,.5) 63%,rgba(246,244,240,.6) 67%,rgba(255,72,41,.36));box-shadow:inset 1px 0 0 rgba(255,255,255,.8),-10px 0 26px -12px rgba(255,72,41,.35)}" +
   ".ffl-pclip{position:absolute;left:5.6%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}" +
   ".ffl-bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}" +
-  ".ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;min-height:44px;display:flex;align-items:center;gap:.9em;padding:0 16px;border:0;background:none;cursor:pointer;color:rgba(246,244,240,.7);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;line-height:1;letter-spacing:.28em;text-transform:uppercase;border-radius:999px;transition:color .25s}" +
+  ".ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;min-height:44px;display:flex;align-items:center;gap:.9em;padding:0 16px;border:0;background:none;cursor:pointer;color:rgba(246,244,240,.7);font-family:'Gang of Three','IBM Plex Mono',ui-monospace,monospace;font-size:10px;line-height:1;letter-spacing:.28em;text-transform:uppercase;border-radius:999px;transition:color .25s}" +
   ".ffl-hint:hover{color:#f6f4f0}" +
   ".ffl-hint:focus-visible{outline:1px solid color-mix(in srgb,var(--ffl-tint) 80%,#fff);outline-offset:2px}" +
   ".ffl-hint i{display:block;width:6px;height:6px;border-radius:50%;background:var(--ffl-tint);box-shadow:0 0 10px var(--ffl-tint)}" +
@@ -599,7 +599,7 @@ export function FrostedFolderLookbook({
                       textAnchor="end"
                       fill={`url(#${uid}-metal)`}
                       filter={`url(#${uid}-chrome)`}
-                      fontFamily="'Inter', ui-sans-serif, sans-serif"
+                      fontFamily="'Gang of Three', 'Inter', ui-sans-serif, sans-serif"
                       fontWeight="900"
                       fontSize="30"
                       letterSpacing="-1"

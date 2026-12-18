@@ -112,7 +112,7 @@ const R_IN = R_OUT - INSET
 const OMEGA = 6
 
 const css =
-  ".rmc-card{position:relative;flex:none;max-width:100%;overflow:hidden;border-radius:22px;contain:layout paint;isolation:isolate;background:#fbf9f5;font-family:'Figtree','Inter',ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:0 28px 60px -24px rgba(23,20,18,.5),0 0 0 1px rgba(23,20,18,.08)}" +
+  ".rmc-card{position:relative;flex:none;max-width:100%;overflow:hidden;border-radius:22px;contain:layout paint;isolation:isolate;background:#fbf9f5;font-family:'Gang of Three','Figtree','Inter',ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:0 28px 60px -24px rgba(23,20,18,.5),0 0 0 1px rgba(23,20,18,.08)}" +
   ".rmc-card *,.rmc-card *::before,.rmc-card *::after{box-sizing:border-box}" +
   ".rmc-card img{max-width:none}" +
   ".rmc-card:focus-visible{box-shadow:0 28px 60px -24px rgba(23,20,18,.5),0 0 0 2px #ff4829}" +
@@ -129,12 +129,12 @@ const css =
   ".rmc-ghost-b .rmc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}" +
   ".rmc-ghost-b .rmc-gstats{display:flex;gap:17px}" +
   ".rmc-ghost-b .rmc-gbtn{margin-left:auto}" +
-  ".rmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;letter-spacing:-.025em;line-height:1.18}" +
+  ".rmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;letter-spacing:.03em;line-height:1.18}" +
   ".rmc-a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:1.3;margin-top:3px}" +
   ".rmc-ghost-b .rmc-a{margin-top:4px}" +
   ".rmc-syn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:1.5;margin:14px 0 0;color:#77716e;font-weight:400}" +
   ".rmc-gs{display:inline-block;vertical-align:top}" +
-  ".rmc-sv{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:15.5px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}" +
+  ".rmc-sv{display:block;font-family:'Gang of Three','IBM Plex Mono',ui-monospace,monospace;font-size:15.5px;line-height:1.2;letter-spacing:.03em;white-space:nowrap}" +
   ".rmc-sl{display:block;font-size:12px;line-height:1.3;margin-top:3px;white-space:nowrap}" +
   ".rmc-gbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:13px;line-height:1;white-space:nowrap}" +
   ".rmc-ghost-a .rmc-gbtn{height:38px;padding:0 20px}" +
@@ -544,27 +544,29 @@ export default function ReadingMorphCard({
           />
         ))}
         <div className="rmc-scrim" ref={(el) => { L.scrim = el }} />
-        <div className="rmc-ctl" ref={(el) => { L.ctl = el }} style={{ opacity: 0 }}>
-          <button type="button" className="rmc-arrow" style={{ left: 10 }} aria-label="Previous scene" onClick={() => go(-1)} onPointerUp={stop}>
-            <ChevronLeftIcon aria-hidden="true" />
-          </button>
-          <button type="button" className="rmc-arrow" style={{ right: 10 }} aria-label="Next scene" onClick={() => go(1)} onPointerUp={stop}>
-            <ChevronRightIcon aria-hidden="true" />
-          </button>
-          <div className="rmc-dots">
-            {scenes.map((_, j) => (
-              <button
-                key={j}
-                type="button"
-                className="rmc-dot"
-                aria-label={"Show scene " + (j + 1) + " of " + n}
-                aria-current={j === current ? "true" : "false"}
-                onClick={() => goTo(j)}
-                onPointerUp={stop}
-              />
-            ))}
+        {n > 1 && (
+          <div className="rmc-ctl" ref={(el) => { L.ctl = el }} style={{ opacity: 0 }}>
+            <button type="button" className="rmc-arrow" style={{ left: 10 }} aria-label="Previous scene" onClick={() => go(-1)} onPointerUp={stop}>
+              <ChevronLeftIcon aria-hidden="true" />
+            </button>
+            <button type="button" className="rmc-arrow" style={{ right: 10 }} aria-label="Next scene" onClick={() => go(1)} onPointerUp={stop}>
+              <ChevronRightIcon aria-hidden="true" />
+            </button>
+            <div className="rmc-dots">
+              {scenes.map((_, j) => (
+                <button
+                  key={j}
+                  type="button"
+                  className="rmc-dot"
+                  aria-label={"Show scene " + (j + 1) + " of " + n}
+                  aria-current={j === current ? "true" : "false"}
+                  onClick={() => goTo(j)}
+                  onPointerUp={stop}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="rmc-live rmc-ink" ref={(el) => { L.title = el }} style={{ zIndex: 2 }}>

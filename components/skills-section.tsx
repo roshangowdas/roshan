@@ -92,7 +92,7 @@ export function SkillsSection() {
           </span>
           <span className="text-[#77716e]">Technical Stack</span>
         </p>
-        <h2 className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[0.95] font-black tracking-[-0.03em] uppercase">
+        <h2 className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[0.95] font-black tracking-[0.03em] uppercase">
           Skills <span className="text-[#77716e]">&amp; Tools</span>
         </h2>
         <hr className="h-[2px] w-[52px] border-0 bg-[#ff4829]" />
@@ -109,7 +109,7 @@ export function SkillsSection() {
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-black uppercase tracking-[-0.01em] text-[#171412]">
+                <h3 className="font-display text-lg font-black uppercase tracking-[0.03em] text-[#171412]">
                   {category.label}
                 </h3>
                 <span className="font-mono text-[11px] font-medium text-[#ff4829]">

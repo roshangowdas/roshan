@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/readme-banner.svg" alt="Roshan Gowda S — 3D Editorial Developer Portfolio Banner" width="100%" />
+<img src="./public/images/readme-banner.svg" alt="Roshan Gowda S — 3D Editorial Developer Portfolio Banner" width="100%" />
 
 <br />
 <br />
@@ -103,7 +103,7 @@ roshan_portfolio/
 └── public/
     ├── certificates/                 # 12 verified certificate images
     ├── images/roshan-face.png        # Portrait asset
-    └── readme-banner.svg             # 3D isometric README banner
+    └── images/readme-banner.svg      # 3D isometric README banner
 ```
 
 ---

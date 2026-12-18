@@ -195,7 +195,7 @@ export function FlipGallery({ items, interval = 4.5, duration = 0.9, onSelect, c
           </div>
           <div className="flex items-end justify-between gap-6">
             <div ref={caption} className="min-w-0 overflow-hidden">
-              <p className="text-[clamp(1.5rem,2.6vw,2.5rem)] leading-[1.02] font-medium tracking-[-0.03em]">{it.title}</p>
+              <p className="text-[clamp(1.5rem,2.6vw,2.5rem)] leading-[1.02] font-medium tracking-[0.03em]">{it.title}</p>
               {it.note && <p className="mt-1.5 text-[14px] leading-5 text-[#f6f4f0]/80">{it.note}</p>}
             </div>
             <div className="pointer-events-auto flex shrink-0 items-center gap-4 text-[14px] leading-5">
