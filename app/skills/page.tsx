@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function SkillsPage() {
   return (
-    <main className="min-h-svh bg-[#f6f4f0] text-[#171412]">
+    <main className="min-h-svh bg-[#171412] text-[#f6f4f0]">
       <header className="mx-auto flex min-h-16 w-[min(100%-32px,1440px)] flex-wrap items-center justify-between gap-3 py-2 sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)]">
         <Link
           href="/"
@@ -32,7 +32,7 @@ export default function SkillsPage() {
           </Link>
           <a
             href="mailto:0243roshan@gmail.com"
-            className="inline-flex min-h-10 items-center rounded-full bg-[#171412] px-4 py-1.5 text-[#f6f4f0] transition-colors hover:bg-[#ff4829]"
+            className="inline-flex min-h-10 items-center rounded-full bg-[#ff4829] px-4 py-1.5 text-[#f6f4f0] transition-colors hover:bg-[#f6f4f0] hover:text-[#171412]"
           >
             Contact
           </a>

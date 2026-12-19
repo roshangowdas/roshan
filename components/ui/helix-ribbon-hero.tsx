@@ -217,7 +217,11 @@ export default function HelixRibbonHero({
   const footRef = React.useRef(null as HTMLDivElement | null)
   const gridRef = React.useRef(null as HTMLDivElement | null)
 
-  const ribbon = projects.slice(0, 12).reverse()
+  const ribbonPool = projects.length > 0 ? [...projects] : []
+  while (ribbonPool.length > 0 && ribbonPool.length < 12) {
+    ribbonPool.push(...projects)
+  }
+  const ribbon = ribbonPool.slice(0, 12).reverse()
   const tiles = projects.slice(0, 6)
   const tileCount = tiles.length
   const [ready, setReady] = React.useState(false)
@@ -402,8 +406,11 @@ export default function HelixRibbonHero({
       setHead(port, calm ? 0 : hd.l1 * shift)
       setHead(l2, calm ? 0 : hd.l2 * shift)
       const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1])
+      if (bioT > 0.01) foot.style.animation = "none"
       foot.style.opacity = String(1 - bioT)
       foot.style.transform = "translateY(" + px(bioT * 40) + ")"
+      foot.style.visibility = bioT >= 0.99 ? "hidden" : "visible"
+      foot.style.pointerEvents = bioT >= 0.99 ? "none" : "auto"
       const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.08)
       countEl.style.opacity = String(1 - cT)
       countEl.style.transform = "translateX(" + px(-cT * 30) + ")"

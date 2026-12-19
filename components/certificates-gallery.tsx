@@ -126,7 +126,7 @@ export function CertificatesGallery({ captureVerticalWheel = true }: { captureVe
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#171412]/80 p-4 backdrop-blur-sm"
         >
           <div
-            className="relative flex max-h-[90svh] max-w-4xl flex-col gap-3 rounded-[12px] bg-[#fbf9f5] p-4 text-[#171412] shadow-2xl"
+            className="relative flex max-h-[90svh] w-full max-w-4xl flex-col gap-3 overflow-y-auto rounded-[12px] bg-[#fbf9f5] p-3 text-[#171412] shadow-2xl sm:p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4">

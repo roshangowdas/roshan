@@ -7,6 +7,7 @@ import { CornerSocialDock } from '@/components/corner-social-dock'
 import { InkwellScrollComic } from '@/components/ui/inkwell-scroll-comic'
 import { CertificatesGallery } from '@/components/certificates-gallery'
 import { SkillsSection } from '@/components/skills-section'
+import HalftoneWordmarkFooter from '@/components/ui/halftone-wordmark-footer'
 
 const EXPERIENCE_SHEETS: FolderSheet[] = [
   {
@@ -107,7 +108,7 @@ export default function Home() {
         <CertificatesGallery />
       </section>
 
-      <section id="skills" aria-label="Technical Skills" className="border-t border-[#171412]/10 bg-[#f6f4f0]">
+      <section id="skills" aria-label="Technical Skills" className="border-t border-[#f6f4f0]/10 bg-[#171412]">
         <SkillsSection />
       </section>
 
@@ -115,32 +116,41 @@ export default function Home() {
         <ContactSection />
       </section>
 
-      <footer
-        className="w-full border-t border-[#171412]/10 bg-[#171412] py-12 text-[#f6f4f0]"
-      >
-        <div className="mx-auto flex w-[min(100%-32px,1440px)] flex-col items-start justify-between gap-6 sm:w-[min(100%-48px,1440px)] sm:flex-row sm:items-center lg:w-[min(100%-80px,1440px)]">
-          <div>
-            <p className="font-display text-2xl font-black tracking-[0.04em] uppercase">Roshan Gowda S</p>
-            <p className="mt-1 font-mono text-[12px] text-[#f6f4f0]/70">
-              Bengaluru, Karnataka, India · +91 6366309511
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[13px]">
-            <a
-              href="mailto:0243roshan@gmail.com"
-              className="inline-flex min-h-11 items-center break-all text-[#f6f4f0] underline decoration-[#ff4829] underline-offset-4 transition-colors hover:text-[#ff4829]"
-            >
-              0243roshan@gmail.com
-            </a>
-            <a href="tel:+916366309511" className="inline-flex min-h-11 items-center text-[#f6f4f0]/80 transition-colors hover:text-[#ff4829]">
-              +91 6366309511
-            </a>
-            <a href="#top" className="inline-flex min-h-11 items-center text-[#ff4829] uppercase tracking-[0.12em] hover:opacity-80">
-              Top ↑
-            </a>
-          </div>
-        </div>
-      </footer>
+      <HalftoneWordmarkFooter
+        wordmark="roshan"
+        label="Roshan Gowda S"
+        meta="©2026 · Bengaluru, Karnataka, India"
+        palette={{ background: '#171412', ink: '#f6f4f0', warm: '#ff4829' }}
+        fontFamily="'Gang of Three', 'Inter', ui-sans-serif, sans-serif"
+        monoFamily="'Gang of Three', 'IBM Plex Mono', ui-monospace, monospace"
+        height="clamp(440px, 58vw, 520px)"
+        columns={[
+          {
+            title: 'Sections',
+            links: [
+              { label: 'Home', href: '#top' },
+              { label: 'About', href: '#about' },
+              { label: 'Projects', href: '#projects' },
+            ],
+          },
+          {
+            title: 'Explore',
+            links: [
+              { label: 'Experience', href: '#experience' },
+              { label: 'Certificates', href: '#certificates' },
+              { label: 'Skills', href: '#skills' },
+            ],
+          },
+          {
+            title: 'Contact',
+            links: [
+              { label: '0243roshan@gmail.com', href: 'mailto:0243roshan@gmail.com' },
+              { label: '+91 6366309511', href: 'tel:+916366309511' },
+              { label: 'GitHub', href: 'https://github.com/roshangowdas' },
+            ],
+          },
+        ]}
+      />
       <CornerSocialDock />
     </>
   )

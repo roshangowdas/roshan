@@ -54,7 +54,7 @@ export function CornerSocialDock() {
   }
 
   return (
-    <div className="fixed bottom-1 left-1 z-40 origin-bottom-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-115">
+    <div className="fixed bottom-1 left-1 z-40 origin-bottom-left scale-75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:scale-90 lg:scale-100 lg:hover:scale-115">
       <Suspense fallback={null}>
         <StatusDotPicker
           background="#00000000"

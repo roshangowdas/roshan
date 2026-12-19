@@ -11,7 +11,7 @@ export default function AboutPage() {
     <main className="min-h-svh bg-[#f6f4f0] text-[#171412]">
       <InkwellScrollComic
         height="100svh"
-        name="Roshan Gowda S"
+        name="Roshan Gowda"
         homeLink={{ label: 'Home', href: '/' }}
         cta={{ label: 'Say hello', href: 'mailto:0243roshan@gmail.com' }}
         captions={[

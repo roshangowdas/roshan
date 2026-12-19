@@ -180,7 +180,7 @@ export function ProjectsHelixSection() {
           onClick={closeProject}
         >
           <div
-            className="relative flex w-full max-w-[440px] flex-col items-center"
+            className="relative flex max-h-[92svh] w-full max-w-[440px] flex-col items-center overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -202,8 +202,8 @@ export function ProjectsHelixSection() {
               scenes={selectedProject.scenes}
               resumeLabel="Close Preview"
               onResume={closeProject}
-              width="420px"
-              height="480px"
+              width="min(420px, 100%)"
+              height="min(480px, 76svh)"
               fontHref={null}
             />
           </div>

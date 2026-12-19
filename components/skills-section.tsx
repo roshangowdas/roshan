@@ -1,154 +1,76 @@
 'use client'
 
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { AvatarGroup, AvatarGroupTooltip } from '@/components/ui/avatar-group'
-
-interface SkillBadge {
-  code: string
-  name: string
-  detail: string
-  accent?: boolean
-}
-
-interface SkillCategory {
-  id: string
-  label: string
-  summary: string
-  skills: SkillBadge[]
-}
-
-const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    id: 'languages',
-    label: 'Programming Languages',
-    summary: 'Core languages for full-stack web apps, algorithms, and systems coursework.',
-    skills: [
-      { code: 'JS', name: 'JavaScript', detail: 'ES6+ · Async & DOM', accent: true },
-      { code: 'TS', name: 'TypeScript', detail: 'Strict types & React' },
-      { code: 'JV', name: 'Java', detail: 'OOP & DSA' },
-      { code: 'PY', name: 'Python', detail: 'Red Hat AD141 · Scripting' },
-      { code: 'C', name: 'C / C++', detail: 'Systems & Problem Solving' },
-      { code: 'SQL', name: 'SQL', detail: 'Relational Queries' },
-    ],
-  },
-  {
-    id: 'frontend',
-    label: 'Frontend Engineering',
-    summary: 'Responsive, accessible interfaces and component libraries.',
-    skills: [
-      { code: 'RC', name: 'React.js', detail: 'Hooks, Context & npm UI lib', accent: true },
-      { code: 'NX', name: 'Next.js', detail: 'App Router & SSG' },
-      { code: 'H5', name: 'HTML5', detail: 'Semantic Markup' },
-      { code: 'C3', name: 'CSS3', detail: 'Grid, Flexbox & Motion' },
-      { code: 'TW', name: 'Tailwind CSS', detail: 'v4 Design Tokens' },
-      { code: 'UX', name: 'Responsive UI', detail: 'Mobile-First Layouts' },
-    ],
-  },
-  {
-    id: 'backend',
-    label: 'Backend & Auth',
-    summary: 'RESTful APIs, real-time collaboration servers, and secure auth flows.',
-    skills: [
-      { code: 'ND', name: 'Node.js', detail: 'Runtime & Services', accent: true },
-      { code: 'EX', name: 'Express.js', detail: 'REST API Routing' },
-      { code: 'API', name: 'RESTful APIs', detail: '10+ Endpoints Designed' },
-      { code: 'FB', name: 'Firebase Auth', detail: 'Token & Session Auth' },
-      { code: 'HP', name: 'Hocuspocus', detail: 'Real-Time Sync' },
-    ],
-  },
-  {
-    id: 'databases',
-    label: 'Databases & Storage',
-    summary: 'Schema modeling, NoSQL collections, and Row Level Security.',
-    skills: [
-      { code: 'MG', name: 'MongoDB', detail: 'MERN Data Modeling', accent: true },
-      { code: 'PG', name: 'PostgreSQL', detail: 'Relational Schemas' },
-      { code: 'SB', name: 'Supabase', detail: 'Auth & Row Level Security' },
-      { code: 'DB', name: 'DBMS', detail: 'Indexing & Normalization' },
-    ],
-  },
-  {
-    id: 'tools',
-    label: 'Tools & AI Workflows',
-    summary: 'Version control, package publishing, and AI-assisted engineering.',
-    skills: [
-      { code: 'GT', name: 'Git & GitHub', detail: 'Branching & Collaboration', accent: true },
-      { code: 'NPM', name: 'npm', detail: 'Published React Library' },
-      { code: 'VS', name: 'VS Code', detail: 'Primary IDE' },
-      { code: 'AG', name: 'Antigravity', detail: 'Agentic Engineering' },
-      { code: 'CC', name: 'Claude Code', detail: '+35% Dev Speed' },
-    ],
-  },
-]
+import { AsciiCursor } from '@/components/ui/ascii-cursor'
+import PowerChip, { SKILL_NODES } from '@/components/ui/power-chip'
 
 export function SkillsSection() {
   return (
-    <div className="mx-auto w-[min(100%-32px,1440px)] py-20 text-[#171412] sm:w-[min(100%-48px,1440px)] sm:py-28 lg:w-[min(100%-80px,1440px)]">
-      <div className="mb-12 flex flex-col gap-4">
-        <p className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#171412]">
-          <span>Capabilities</span>
-          <span aria-hidden="true" className="text-[#ff4829]">
-            /
-          </span>
-          <span className="text-[#77716e]">Technical Stack</span>
-        </p>
-        <h2 className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[0.95] font-black tracking-[0.03em] uppercase">
-          Skills <span className="text-[#77716e]">&amp; Tools</span>
-        </h2>
-        <hr className="h-[2px] w-[52px] border-0 bg-[#ff4829]" />
-        <p className="max-w-xl text-[15px] leading-relaxed text-[#77716e]">
-          Hover or tap any badge to inspect the technologies behind my MERN, real-time, and open-source work.
-        </p>
-      </div>
+    <div className="dark relative overflow-hidden bg-[#171412] text-[#f6f4f0]">
+      <AsciiCursor
+        characters="✶✷✦☉∗ϟ{}<>/#*"
+        size={36}
+        spread={18}
+        persistence={1.8}
+        color="#ff4829"
+        backgroundColor="rgba(255, 72, 41, 0.14)"
+        density={0.75}
+        scramble={0.45}
+        scatter={0.45}
+        gap={0.08}
+        enableBloom
+        bloomStrength={1.6}
+      />
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {SKILL_CATEGORIES.map((category, idx) => (
-          <article
-            key={category.id}
-            className="flex flex-col justify-between gap-6 rounded-[12px] border border-[#171412]/12 bg-[#fbf9f5] p-6 shadow-[0_18px_40px_-24px_rgba(23,20,18,0.28)]"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-black uppercase tracking-[0.03em] text-[#171412]">
-                  {category.label}
-                </h3>
-                <span className="font-mono text-[11px] font-medium text-[#ff4829]">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
+      <div className="relative z-10 mx-auto w-[min(100%-32px,1440px)] py-16 sm:w-[min(100%-48px,1440px)] sm:py-24 lg:w-[min(100%-80px,1440px)] lg:py-28">
+        <div className="mb-10 flex flex-col gap-4 sm:mb-12">
+          <p className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#f6f4f0]">
+            <span>Capabilities</span>
+            <span aria-hidden="true" className="text-[#ff4829]">
+              /
+            </span>
+            <span className="text-[#f6f4f0]/60">Technical Stack</span>
+          </p>
+          <h2 className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[0.95] font-black tracking-[0.03em] uppercase text-[#f6f4f0]">
+            Skills <span className="text-[#ff4829]">&amp; Stack</span>
+          </h2>
+          <hr className="h-[2px] w-[52px] border-0 bg-[#ff4829]" />
+          <p className="max-w-xl text-[14px] leading-relaxed text-[#f6f4f0]/70">
+            React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, Supabase &amp; AI-assisted engineering.
+          </p>
+        </div>
+
+        {/* Mobile & Small Tablet (< 768px): legible PowerChip nodes without tiny SVG downscaling */}
+        <div className="flex flex-col items-center gap-5 md:hidden">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-[#27272A] bg-[radial-gradient(circle_at_50%_20%,#15D8FF_0%,#080E49_100%)] px-6 py-4 text-center shadow-lg">
+            <span className="text-sm font-extrabold tracking-[0.12em] text-[#F4FFFF]">STACK</span>
+            <span className="mt-1 font-mono text-[9px] font-semibold tracking-[0.16em] text-[#BDF7FF]">
+              FULL-STACK · MERN · NEXT
+            </span>
+          </div>
+          <div className="h-5 w-px bg-gradient-to-b from-[#56DAFF] to-[#3F3F46]" aria-hidden="true" />
+          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+            {SKILL_NODES.map(({ title, line1, line2, Icon }) => (
+              <div
+                key={title}
+                className="flex items-center gap-3.5 rounded-2xl border border-[#27272A] bg-[#18181B]/90 p-3.5"
+              >
+                <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#27272A] bg-[#121215] text-[#E4E4E7]">
+                  <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold tracking-[0.08em] text-[#f6f4f0]">{title}</p>
+                  <p className="mt-0.5 font-mono text-[10px] leading-snug text-[#A1A1AA]">{line1}</p>
+                  <p className="font-mono text-[10px] leading-snug text-[#A1A1AA]/80">{line2}</p>
+                </div>
               </div>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#77716e]">{category.summary}</p>
-            </div>
+            ))}
+          </div>
+        </div>
 
-            <div className="pt-4">
-              <AvatarGroup className="h-12 -space-x-2.5 sm:-space-x-3" tooltipProps={{ side: 'top', sideOffset: 14 }}>
-                {category.skills.map((skill) => (
-                  <Avatar
-                    key={skill.name}
-                    className="size-11 sm:size-12 border-2 border-[#fbf9f5] shadow-sm transition-shadow hover:ring-2 hover:ring-[#ff4829]"
-                  >
-                    <AvatarFallback
-                      className={
-                        skill.accent
-                          ? 'bg-[#ff4829] font-mono text-[11px] font-semibold text-[#f6f4f0]'
-                          : 'bg-[#171412] font-mono text-[11px] font-semibold text-[#f6f4f0]'
-                      }
-                    >
-                      {skill.code}
-                    </AvatarFallback>
-                    <AvatarGroupTooltip>
-                      <p className="font-semibold text-[#f6f4f0]">{skill.name}</p>
-                      <p className="text-[10px] text-[#f6f4f0]/75">{skill.detail}</p>
-                    </AvatarGroupTooltip>
-                  </Avatar>
-                ))}
-              </AvatarGroup>
-
-              <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#77716e]">
-                {category.skills.map((s) => s.name).join(' · ')}
-              </p>
-            </div>
-          </article>
-        ))}
+        {/* Tablet & Desktop (>= 768px): full animated PowerChip SVG */}
+        <div className="hidden w-full items-center justify-center py-4 md:flex lg:py-8">
+          <PowerChip className="h-auto w-full max-w-[1120px]" />
+        </div>
       </div>
     </div>
   )

@@ -881,7 +881,7 @@ const HeroNavbar = () => {
           aria-controls='ea-mobile-drawer'
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           onClick={() => setMenuOpen((v) => !v)}
-          className='ea-nav-burger sm:hidden inline-flex size-11 items-center justify-center rounded-full border border-ea-ink/25 text-ea-ink transition-colors hover:border-ea-accent hover:text-ea-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ea-accent'
+          className='ea-nav-burger lg:hidden inline-flex size-11 items-center justify-center rounded-full border border-ea-ink/25 text-ea-ink transition-colors hover:border-ea-accent hover:text-ea-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ea-accent'
         >
           {menuOpen ? <XIcon className='size-5' /> : <MenuIcon className='size-5' />}
         </button>
@@ -942,7 +942,7 @@ const HeroNavbar = () => {
           role='dialog'
           aria-modal='true'
           aria-label='Mobile navigation'
-          className='fixed inset-0 z-50 flex flex-col justify-between bg-ea-page px-5 py-6 text-ea-ink sm:hidden'
+          className='fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-ea-page px-5 py-6 text-ea-ink lg:hidden'
         >
           <div className='flex items-center justify-between'>
             <span className='font-ea-display text-2xl font-black tracking-[0.04em] uppercase text-ea-accent'>
@@ -1827,7 +1827,7 @@ const HeroSection = () => {
 
         <div className='ea-wrap ea-stage'>
           <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
-            <div className='ea-figure'>
+            <div className='ea-figure' data-has-portrait={IMAGES.portrait ? 'true' : undefined}>
               <div className='ea-layer ea-layer-name ea-layer-base'>
                 <h1 className='ea-name font-ea-display font-black uppercase'>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
@@ -2119,10 +2119,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * around it with one equal gap (--ea-nav-gap); the contact button ends on the right edge. Type and spacing
  * follow the screen only within set limits, tighter on a tablet so everything fits on the row.
  */
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .ea-nav {
     --ea-nav-u: calc(100cqw / 1280);
-    --ea-nav-gap: clamp(12px, 2vw, 24px);
+    --ea-nav-gap: clamp(36px, 64 * var(--ea-nav-u), 80px);
     grid-template-columns: 1fr auto 1fr;
     grid-template-areas: 'left logo right';
     justify-content: normal;
@@ -2167,12 +2167,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
   .ea-nav-logo {
     font-size: clamp(26px, 29 * var(--ea-nav-u), 32px);
-  }
-}
-
-@media (min-width: 1024px) {
-  .ea-nav {
-    --ea-nav-gap: clamp(36px, 64 * var(--ea-nav-u), 80px);
   }
 }
 
@@ -2415,7 +2409,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /* The paper the portrait stands on, where the composition's desk sits on a wide screen */
-.ea-figure::after {
+.ea-figure[data-has-portrait='true']::after {
   content: '';
   display: block;
   width: 64cqw;
@@ -2498,7 +2492,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     column-gap: 32px;
   }
 
-  .ea-figure::after {
+  .ea-figure[data-has-portrait='true']::after {
     height: 48cqw;
   }
 }
@@ -3001,9 +2995,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .ea-intro {
     position: absolute;
     z-index: 3;
-    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
+    top: calc(var(--ea-last-top) + 24 * var(--ea-u));
     left: 0;
-    width: calc(250 * var(--ea-u));
+    width: calc(320 * var(--ea-u));
   }
 
   /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
@@ -3011,24 +3005,24 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     gap: 0.4em 0.55em;
     font-size: max(10px, 11 * var(--ea-u));
     letter-spacing: 0.15em;
-    margin-bottom: calc(18 * var(--ea-u));
+    margin-bottom: calc(12 * var(--ea-u));
   }
 
   .ea-intro-headline {
-    font-size: max(19px, 26 * var(--ea-u));
+    font-size: max(18px, 24 * var(--ea-u));
     line-height: 1.12;
-    margin-bottom: calc(26 * var(--ea-u));
+    margin-bottom: calc(16 * var(--ea-u));
   }
 
   .ea-intro-rule {
     width: calc(52 * var(--ea-u));
-    margin-bottom: calc(26 * var(--ea-u));
+    margin-bottom: calc(16 * var(--ea-u));
   }
 
   .ea-intro-description {
-    max-width: calc(240 * var(--ea-u));
-    font-size: max(14px, 15.5 * var(--ea-u));
-    line-height: 1.6;
+    max-width: calc(320 * var(--ea-u));
+    font-size: max(12.5px, 13.5 * var(--ea-u));
+    line-height: 1.48;
     text-wrap: pretty;
   }
 
