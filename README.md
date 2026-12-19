@@ -44,16 +44,9 @@
 
 An interactive **3D editorial portfolio** crafted in **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. Rather than a flat template, the site blends print-and-ink aesthetics (`#f6f4f0` Warm Paper, `#171412` Deep Ink, `#ff4829` Editorial Accent) with **GPU-accelerated 3D geometry**, **HTML5 Canvas physics**, **WebGL shaders**, and **scroll-driven storytelling**—from a 3D tiltable holographic business card and a 12-card 3D spiral helix to an interactive ASCII-trailed PowerChip circuit and a halftone dot-matrix footer.
 
-```
-╔══════════════════════════════════════════════════════════════════════════════╗
-║  LAYERED 3D & CANVAS ENGINE                                                  ║
-╠══════════════════════════════════════════════════════════════════════════════╣
-║  [Z-9999]  GyroscopeCursor ──► Velocity-angled arrow + click ripple          ║
-║  [Z-40]    CornerSocialDock ──► Spring-animated avatar & social pill tray    ║
-║  [Z-10]    3D Interactive Stages ──► Elias Hero · Comic · Helix · Folder     ║
-║  [Z-0]     WebGL & 2D Canvas ──► ArcGallery · AsciiCursor · HalftoneFooter   ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-```
+<div align="center">
+  <img src="./public/images/readme-3d-engine.svg" alt="Layered 3D &amp; Canvas Engine Isometric Architecture Diagram" width="100%" />
+</div>
 
 ---
 
