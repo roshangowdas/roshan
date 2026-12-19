@@ -60,7 +60,7 @@ export function CornerSocialDock() {
           background="#00000000"
           size={220}
           advanced={{ demoRestMs: 1e12, avatarScale: 125, centerX: 20, centerY: 74 }}
-          image={{ src: '/images/roshan-face.png', alt: 'Roshan Gowda S' }}
+          image={{ src: '/images/roshan-photo.jpg', alt: 'Roshan Gowda S' }}
           statuses={SOCIAL_ITEMS.map(({ label, color, icon }) => ({ label, color, icon }))}
           onSelect={handleSelect}
           style={{ width: 240, height: 140, minWidth: 0, minHeight: 0 }}

@@ -528,6 +528,7 @@ export default function ReadingMorphCard({
       {/* Live layers. */}
       <div className="rmc-frame" ref={(el) => { L.frame = el }}>
         {scenes.map((sc, j) => (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             key={sc.src + j}
             ref={(el) => { L.slides[j] = el }}

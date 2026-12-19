@@ -46,14 +46,14 @@ export function FlipGallery({ items, interval = 4.5, duration = 0.9, onSelect, c
   const placed = useRef(view); // what the layer was last fitted for
   const { active, slots } = view;
 
-  const placeOf = (i: number, v: typeof view) => root.current!.querySelector<HTMLElement>(i === v.active ? "[data-viewer]" : `[data-slot="${v.slots.indexOf(i)}"]`)!;
+  const placeOf = useCallback((i: number, v: typeof view) => root.current!.querySelector<HTMLElement>(i === v.active ? "[data-viewer]" : `[data-slot="${v.slots.indexOf(i)}"]`)!, []);
   const frames = () => gsap.utils.toArray<HTMLElement>("[data-frame]", root.current);
 
   // Put every picture straight onto its place (first paint, resizes).
   const settle = useCallback(() => {
     if (!root.current) return;
     frames().forEach((f, i) => Flip.fit(f, placeOf(i, placed.current), { scale: false }));
-  }, []);
+  }, [placeOf]);
   useEffect(() => {
     settle();
     const ro = new ResizeObserver(settle);
@@ -105,7 +105,7 @@ export function FlipGallery({ items, interval = 4.5, duration = 0.9, onSelect, c
       .to(lines, { yPercent: -50, opacity: 0, duration: 0.25, ease: "power2.in", stagger: 0.03 })
       .add(() => setLabel(view.active))
       .fromTo(lines, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.06, immediateRender: false }, "+=0.15");
-  }, [view, duration, settle]);
+  }, [view, duration, settle, placeOf]);
 
   // Autoplay: the ring fills over the interval, then the next picture comes in. Hovering or focusing the gallery, or
   // the gallery leaving the screen, pauses it where it is.

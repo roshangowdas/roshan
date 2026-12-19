@@ -563,6 +563,7 @@ export function FrostedFolderLookbook({
               >
                 <div className="ffl-in">
                   <div className="ffl-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={sheet.image} alt={sheet.alt ?? sheet.title} draggable={false} />
                   </div>
                   <div className="ffl-cap">

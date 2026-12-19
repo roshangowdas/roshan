@@ -562,6 +562,7 @@ export default function HelixRibbonHero({
               {renderChars(greeting, true)}
             </div>
             <div ref={portRef} className="hrh-port">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={portrait} alt={portraitAlt} />
             </div>
             <div ref={l2Ref} className="hrh-line">
@@ -613,6 +614,7 @@ export default function HelixRibbonHero({
               }
             >
               <div className="hrh-card-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={tile.src} alt={tile.title} />
               </div>
               <div className="hrh-cap">

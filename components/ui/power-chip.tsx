@@ -29,6 +29,10 @@ export interface SkillNode {
   title: string;
   line1: string;
   line2: string;
+  summary: string;
+  skills: string[];
+  relatedLabel: string;
+  relatedHref: string;
   Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 }
 
@@ -40,6 +44,10 @@ export const SKILL_NODES: SkillNode[] = [
     title: "LANGUAGES",
     line1: "JS · TS · JAVA · PYTHON",
     line2: "C / C++ · SQL",
+    summary: "Core languages for web applications, algorithms, OOP, and database querying.",
+    skills: ["JavaScript (ES6+)", "TypeScript", "Java", "Python", "C / C++", "SQL"],
+    relatedLabel: "View Certificates",
+    relatedHref: "/certificates",
     Icon: Braces,
   },
   {
@@ -49,6 +57,10 @@ export const SKILL_NODES: SkillNode[] = [
     title: "FRONTEND",
     line1: "REACT.JS · NEXT.JS · HTML5",
     line2: "CSS3 · TAILWIND · RESPONSIVE UI",
+    summary: "Responsive, accessible interfaces and published open-source React components.",
+    skills: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "Responsive UI"],
+    relatedLabel: "Inspect Projects",
+    relatedHref: "/#projects",
     Icon: Atom,
   },
   {
@@ -58,6 +70,10 @@ export const SKILL_NODES: SkillNode[] = [
     title: "BACKEND & AUTH",
     line1: "NODE.JS · EXPRESS.JS · REST APIS",
     line2: "FIREBASE AUTH · SOCKET.IO · HOCUSPOCUS",
+    summary: "RESTful APIs, real-time collaboration servers, and secure authentication flows.",
+    skills: ["Node.js", "Express.js", "RESTful APIs", "Firebase Auth", "Socket.io", "Hocuspocus"],
+    relatedLabel: "See CollabSpace",
+    relatedHref: "/#projects",
     Icon: Server,
   },
   {
@@ -67,6 +83,10 @@ export const SKILL_NODES: SkillNode[] = [
     title: "DATABASES",
     line1: "MONGODB · POSTGRESQL",
     line2: "SUPABASE · DBMS · RLS",
+    summary: "NoSQL modeling, relational schemas, indexing, and Row-Level Security policies.",
+    skills: ["MongoDB", "PostgreSQL", "Supabase", "DBMS", "Row-Level Security"],
+    relatedLabel: "See ShareCycle",
+    relatedHref: "/#projects",
     Icon: Database,
   },
   {
@@ -76,6 +96,10 @@ export const SKILL_NODES: SkillNode[] = [
     title: "TOOLS & PACKAGES",
     line1: "GIT · GITHUB · NPM · VS CODE",
     line2: "OPEN-SOURCE REACT UI LIB",
+    summary: "Version control, package publishing (@roshan__gowda/react-status-kit), and CLI workflows.",
+    skills: ["Git", "GitHub", "npm", "VS Code", "@roshan__gowda/react-status-kit"],
+    relatedLabel: "Explore Work",
+    relatedHref: "/#projects",
     Icon: GitBranch,
   },
   {
@@ -85,6 +109,10 @@ export const SKILL_NODES: SkillNode[] = [
     title: "AI & CS CORE",
     line1: "ANTIGRAVITY · CLAUDE CODE",
     line2: "DSA · OOP · UI/UX DESIGN",
+    summary: "Agentic engineering workflows paired with strong DSA, OOP, and UI/UX foundations.",
+    skills: ["Antigravity", "Claude Code", "DSA", "OOP", "UI/UX Design"],
+    relatedLabel: "AI Certificates",
+    relatedHref: "/certificates",
     Icon: Cpu,
   },
 ];
@@ -155,8 +183,14 @@ const MOTION = `
 
 const PowerChip = ({
   paused,
+  activeIndex = null,
+  onSelectNode,
   ...props
-}: React.SVGProps<SVGSVGElement> & { paused?: boolean }) => (
+}: React.SVGProps<SVGSVGElement> & {
+  paused?: boolean;
+  activeIndex?: number | null;
+  onSelectNode?: (index: number) => void;
+}) => (
   <svg
     width={1019}
     height={375}
@@ -287,8 +321,28 @@ const PowerChip = ({
       const isLeft = t.side === "left";
       const labelX = isLeft ? t.x - 14 : t.x + 70;
       const anchor = isLeft ? "end" : "start";
+      const isActive = activeIndex === i;
+      const interactive = typeof onSelectNode === "function";
       return (
-        <g key={t.title}>
+        <g
+          key={t.title}
+          role={interactive ? "button" : undefined}
+          tabIndex={interactive ? 0 : undefined}
+          aria-pressed={interactive ? isActive : undefined}
+          aria-label={interactive ? `Inspect ${t.title} skills` : undefined}
+          onClick={interactive ? () => onSelectNode(i) : undefined}
+          onKeyDown={
+            interactive
+              ? (e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelectNode(i);
+                  }
+                }
+              : undefined
+          }
+          style={interactive ? { cursor: "pointer" } : undefined}
+        >
           <g filter="url(#d2i-tile-inset)">
             <rect
               x={t.x}
@@ -305,6 +359,7 @@ const PowerChip = ({
               height={55}
               rx={15.5}
               className="d2i-tile-edge"
+              style={isActive ? { stroke: "#ff4829", strokeWidth: 1.5 } : undefined}
             />
             <Icon
               x={t.x + 15}
@@ -313,6 +368,7 @@ const PowerChip = ({
               height={26}
               strokeWidth={1.8}
               className="d2i-icon-stroke"
+              style={isActive ? { stroke: "#ff4829" } : undefined}
             />
           </g>
           <rect
@@ -331,6 +387,7 @@ const PowerChip = ({
             y={t.y + 17}
             textAnchor={anchor}
             className="d2i-label-title"
+            style={isActive ? { fill: "#ff4829" } : undefined}
           >
             {t.title}
           </text>

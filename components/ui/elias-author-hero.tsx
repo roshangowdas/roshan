@@ -690,7 +690,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
     const radius = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 24
 
     animate(hole, radius, { duration: SPLASH.openDuration, ease: SWEEP_EASE }).then(() => setDone(true))
-  }, [hole, onOpen])
+  }, [hole, onOpen, SPLASH.openDuration])
 
   // Waits for the display font so the outlines trace the real letters, but never longer than fontTimeout
   useEffect(() => {
@@ -704,7 +704,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
     return () => {
       active = false
     }
-  }, [])
+  }, [SPLASH.fontTimeout])
 
   useEffect(() => {
     if (!tracing) return
@@ -712,7 +712,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
     const timer = window.setTimeout(open, SPLASH.openAt * 1000)
 
     return () => window.clearTimeout(timer)
-  }, [tracing, open])
+  }, [tracing, open, SPLASH.openAt])
 
   // Holds the page still while the splash covers it, and lets any key skip straight to the opening
   useEffect(() => {
@@ -1295,7 +1295,7 @@ const TomorrowLetter = () => {
       waitedRef.current = { step: key, ms: performance.now() - begun }
       window.clearTimeout(timer)
     }
-  }, [started, reduceMotion, onScreen, index, stage, typed, message, timing])
+  }, [started, reduceMotion, onScreen, index, stage, typed, message, timing, LETTER.messages.length])
 
   return (
     <m.section
@@ -1521,7 +1521,7 @@ const FeaturedBook = () => {
       shownRef.current = { index, ms: performance.now() - begun }
       window.clearTimeout(timer)
     }
-  }, [started, hovered, open, reduceMotion, onScreen, index])
+  }, [started, hovered, open, reduceMotion, onScreen, index, BOOKS.length, MOTION.bookCycle])
 
   // A hover or an open book starts the next wait from the beginning
   useEffect(() => {

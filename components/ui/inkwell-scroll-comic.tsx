@@ -428,6 +428,7 @@ export function InkwellScrollComic({
             <div ref={aRef} className="isc-panel" role="img" aria-label="Panel one: a cloaked traveller walks across a cracked plain under a black sky">
               <div className="isc-frame">
                 <div className="isc-cam">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="isc-img" src={assets + "panel-walk.webp"} alt="" style={{ maxWidth: "none", left: 0, top: 0 }} />
                 </div>
                 <h2 className="isc-title" aria-label={name}>
@@ -454,6 +455,7 @@ export function InkwellScrollComic({
                 </h2>
               </div>
               <div className="isc-inset" data-isc-hand="" style={{ visibility: "hidden", background: "#f6f4f0" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="isc-img" src="/images/roshan-inset.png" alt="Roshan Gowda S" style={{ maxWidth: "none", left: 0, top: 0, objectPosition: "50% 15%" }} />
               </div>
               {cap(0)}
@@ -464,6 +466,7 @@ export function InkwellScrollComic({
             <div ref={bRef} className="isc-panel" role="img" aria-label="Panel two: the traveller looks up as the idea arrives" style={{ visibility: "hidden", zIndex: 8 }}>
               <div className="isc-frame" style={{ background: PAPER }}>
                 <div className="isc-cam">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="isc-img" src={faceSrc} alt="" style={{ maxWidth: "none", left: 0, top: 0 }} />
                 </div>
               </div>
