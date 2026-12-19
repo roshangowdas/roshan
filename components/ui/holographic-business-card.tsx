@@ -304,13 +304,13 @@ function Front() {
                 className="block font-black uppercase leading-[0.9] tracking-[0.03em] text-[#fbf9f5]"
                 style={{ fontSize: mm(9.2) }}
               >
-                Full-Stack
+                B.E. ISE
               </span>
               <span
                 className="bc-sans block font-medium leading-[1.15] text-[#f6f4f0]/90"
                 style={{ fontSize: mm(4.1), marginTop: mm(1) }}
               >
-                Developer &amp; Engineer
+                Undergrad · 2027
               </span>
               <span
                 className="bc-mono block font-medium tracking-[0.04em] text-[#ff4829]"
@@ -504,7 +504,7 @@ export function BusinessCard({
           aria-label={
             flipped
               ? "Roshan Gowda S's business card, back: 0243roshan@gmail.com, github.com/roshangowdas. Flip to front."
-              : "Roshan Gowda S, full-stack developer and engineer, based in Bengaluru. Flip card."
+              : "Roshan Gowda S, B.E. Information Science & Engineering undergraduate based in Bengaluru. Flip card."
           }
           onClick={toggle}
           className={cn(

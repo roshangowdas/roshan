@@ -6,7 +6,7 @@ import { CornerSocialDock } from '@/components/corner-social-dock'
 
 export const metadata: Metadata = {
   title: 'Contact — Roshan Gowda S',
-  description: 'Get in touch with Roshan Gowda S for Software Developer roles and full-stack collaborations.',
+  description: 'Get in touch with Roshan Gowda S for internships, graduate associate roles, and web project collaborations.',
 }
 
 export default function ContactPage() {

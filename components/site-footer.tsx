@@ -40,6 +40,7 @@ export function SiteFooter() {
             { label: '0243roshan@gmail.com', href: 'mailto:0243roshan@gmail.com' },
             { label: '+91 6366309511', href: 'tel:+916366309511' },
             { label: 'GitHub', href: 'https://github.com/roshangowdas' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/roshan-gowda-s-378343283/' },
           ],
         },
       ]}

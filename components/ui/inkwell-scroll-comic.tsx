@@ -129,7 +129,8 @@ const ISC_CSS = `
 .isc-frame { position: absolute; inset: 0; overflow: hidden; background: var(--isc-ink); border: 1.5px solid rgba(23,20,18,0.85); border-radius: 10px; box-shadow: 0 22px 48px -22px rgba(23,20,18,0.45); }
 .isc-cam { position: absolute; left: 0; top: 0; }
 .isc-img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.isc-inset { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--isc-paper); border: 1.5px solid rgba(23,20,18,0.85); border-radius: 8px; box-shadow: 0 18px 36px -14px rgba(23,20,18,0.4); z-index: 4; }
+.isc-inset { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--isc-paper); border: 1.5px solid rgba(23,20,18,0.85); border-radius: 8px; box-shadow: 0 18px 36px -14px rgba(23,20,18,0.4); z-index: 4; backface-visibility: hidden; }
+.isc-inset img { image-rendering: -webkit-optimize-contrast; backface-visibility: hidden; }
 .isc-cap { position: absolute; left: 0; top: 0; z-index: 6; display: grid; margin: 0; padding: 12px 14px; background: #fbf9f5; border: 1px solid rgba(23,20,18,0.16); border-radius: 4px; color: var(--isc-ink); font-size: var(--isc-cap-fs); line-height: 1.55; box-shadow: 0 18px 40px -18px rgba(23,20,18,0.4); }
 .isc-cap > span { grid-area: 1 / 1; }
 .isc-cap .isc-ghost { visibility: hidden; }
@@ -222,6 +223,7 @@ export function InkwellScrollComic({
       handImg.style.width = "100%"
       handImg.style.height = "100%"
       handImg.style.objectFit = "cover"
+      handImg.style.objectPosition = "50% 6%"
       // the title fills most of the first panel's sky
       title.style.fontSize = "100px"
       const tw0 = title.getBoundingClientRect().width || 300
@@ -451,8 +453,8 @@ export function InkwellScrollComic({
                   })}
                 </h2>
               </div>
-              <div className="isc-inset" data-isc-hand="" style={{ visibility: "hidden" }}>
-                <img className="isc-img" src={assets + "inset-hand.webp"} alt="" style={{ maxWidth: "none", left: 0, top: 0 }} />
+              <div className="isc-inset" data-isc-hand="" style={{ visibility: "hidden", background: "#f6f4f0" }}>
+                <img className="isc-img" src="/images/roshan-inset.png" alt="Roshan Gowda S" style={{ maxWidth: "none", left: 0, top: 0, objectPosition: "50% 15%" }} />
               </div>
               {cap(0)}
               {cap(1)}

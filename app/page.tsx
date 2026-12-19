@@ -18,21 +18,21 @@ const EXPERIENCE_SHEETS: FolderSheet[] = [
     detail: 'Frontend Intern · 5+ UIs · -20% layout bugs',
   },
   {
-    image: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-06.webp',
+    image: '/images/toriiminds.png',
     alt: 'ToriiMinds Full-Stack Engineering',
     code: '2026',
     title: 'ToriiMinds',
     detail: 'Full-Stack Trainee · 5 MERN apps · +35% speed',
   },
   {
-    image: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-09.webp',
+    image: '/images/ncet-bengaluru.jpg',
     alt: 'Nagarjuna College of Engineering and Technology',
     code: '2023 – 2027',
     title: 'NCET Bengaluru',
     detail: 'B.E. ISE · DSA, OOP, DBMS, ML, UX',
   },
   {
-    image: 'https://kedhar-components.pages.dev/helix-ribbon-hero/client-04.webp',
+    image: '/images/react-npm-lib.jpg',
     alt: 'Open-Source React Component Library on npm',
     code: '2026',
     title: 'React npm Lib',
@@ -61,11 +61,11 @@ export default function Home() {
           href: '/Roshan_Gowda_S_Resume.pdf',
           download: 'Roshan_Gowda_S_Resume.pdf',
         }}
-        navStatus={{ label: 'Bengaluru, IN', detail: 'Open to Software Developer Roles' }}
+        navStatus={{ label: 'Bengaluru, IN', detail: 'Open to Internships & Graduate Roles' }}
         name={{ first: 'Roshan', last: 'Gowda' }}
         intro={{
-          roles: ['Full-Stack Developer', 'B.E. ISE 2027'],
-          headline: ['Building full-stack', 'web experiences.'],
+          roles: ['ISE Undergrad', 'B.E. ISE 2027'],
+          headline: ['Building modern', 'web experiences.'],
           description:
             'Information Science & Engineering undergrad skilled in React.js, Node.js, Express.js, MongoDB, and PostgreSQL. Published an open-source React library on npm.',
         }}
@@ -79,7 +79,7 @@ export default function Home() {
           name="Roshan Gowda"
           captions={[
             'Chapter I. Every build starts in Bengaluru with a blank editor and a problem to solve.',
-            'From HTML5, CSS3, and JavaScript to full-stack MERN and real-time apps.',
+            'From HTML5, CSS3, and JavaScript to MERN and real-time web apps.',
             'Then the architecture clicks—REST APIs, database schemas, and clean UI.',
             "I'm Roshan Gowda S. B.E. ISE (2027) building React, Node.js, and Supabase apps.",
           ]}

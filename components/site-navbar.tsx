@@ -137,7 +137,7 @@ export function SiteNavbar({ dark = false }: { dark?: boolean }) {
           </ul>
 
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#77716e]">
-            Bengaluru, IN · Open to Software Developer Roles
+            Bengaluru, IN · Open to Internships &amp; Graduate Roles
           </p>
         </div>
       )}

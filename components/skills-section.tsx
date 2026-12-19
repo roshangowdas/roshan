@@ -44,7 +44,7 @@ export function SkillsSection() {
           <div className="flex flex-col items-center justify-center rounded-xl border border-[#27272A] bg-[radial-gradient(circle_at_50%_20%,#15D8FF_0%,#080E49_100%)] px-6 py-4 text-center shadow-lg">
             <span className="text-sm font-extrabold tracking-[0.12em] text-[#F4FFFF]">STACK</span>
             <span className="mt-1 font-mono text-[9px] font-semibold tracking-[0.16em] text-[#BDF7FF]">
-              FULL-STACK · MERN · NEXT
+              WEB STACK · MERN · NEXT
             </span>
           </div>
           <div className="h-5 w-px bg-gradient-to-b from-[#56DAFF] to-[#3F3F46]" aria-hidden="true" />

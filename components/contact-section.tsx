@@ -46,7 +46,7 @@ export function ContactSection() {
           </h2>
           <hr className="mt-5 h-[2px] w-[52px] border-0 bg-[#ff4829]" />
           <p className="mt-5 max-w-[44ch] font-sans text-base leading-relaxed text-[#77716e] sm:text-lg">
-            Open to Software Developer Graduate Associate roles, full-stack MERN / Next.js projects, and open-source collaboration. Write your letter on the sheet and hit <span className="font-medium text-[#171412]">Fold &amp; send</span>.
+            Open to Graduate Associate roles, internships, MERN / Next.js projects, and open-source collaboration. Write your letter on the sheet and hit <span className="font-medium text-[#171412]">Fold &amp; send</span>.
           </p>
 
           <dl className="mt-8 grid gap-4 border-t border-[#171412]/10 pt-6 font-mono text-xs sm:grid-cols-3">

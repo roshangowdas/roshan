@@ -30,7 +30,7 @@ const SOCIAL_ITEMS = [
     label: 'LinkedIn',
     color: '#0A66C2',
     icon: LINKEDIN_ICON,
-    href: 'https://www.linkedin.com',
+    href: 'https://www.linkedin.com/in/roshan-gowda-s-378343283/',
     external: true,
   },
   {

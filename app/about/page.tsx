@@ -21,7 +21,7 @@ export default function AboutPage() {
           cta={{ label: 'Say hello', href: 'mailto:0243roshan@gmail.com' }}
           captions={[
             'Chapter I. Every build starts in Bengaluru with a blank editor and a problem to solve.',
-            'From HTML5, CSS3, and JavaScript to full-stack MERN and real-time apps.',
+            'From HTML5, CSS3, and JavaScript to MERN and real-time web apps.',
             'Then the architecture clicks—REST APIs, database schemas, and clean UI.',
             "I'm Roshan Gowda S. B.E. ISE (2027) building React, Node.js, and Supabase apps.",
           ]}

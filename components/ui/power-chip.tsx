@@ -246,7 +246,7 @@ const PowerChip = ({
           fontWeight="600"
           letterSpacing="0.14em"
         >
-          FULL-STACK
+          WEB STACK
         </text>
         <text
           x={279.5}

@@ -6,7 +6,7 @@ import { CornerSocialDock } from '@/components/corner-social-dock'
 
 export const metadata: Metadata = {
   title: 'Skills — Roshan Gowda S',
-  description: 'Technical skills, languages, frameworks, databases, and developer tools of Roshan Gowda S.',
+  description: 'Technical skills, languages, frameworks, databases, and engineering tools of Roshan Gowda S.',
 }
 
 export default function SkillsPage() {

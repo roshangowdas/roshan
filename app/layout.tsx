@@ -4,12 +4,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Roshan Gowda S — Full-Stack Developer Portfolio",
+  title: "Roshan Gowda S — Engineering Portfolio",
   description:
-    "Full-Stack Developer & Information Science and Engineering undergraduate (2027) skilled in React.js, Node.js, Express.js, MongoDB, and PostgreSQL.",
+    "Information Science & Engineering undergraduate (B.E. ISE 2027) and Frontend Intern skilled in React.js, Next.js, Node.js, Express.js, MongoDB, and PostgreSQL.",
   keywords: [
     "Roshan Gowda S",
-    "Full-Stack Developer",
+    "B.E. ISE 2027",
+    "Information Science and Engineering",
     "React.js",
     "Next.js",
     "Node.js",
@@ -19,9 +20,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Roshan Gowda S" }],
   openGraph: {
-    title: "Roshan Gowda S — Full-Stack Developer Portfolio",
+    title: "Roshan Gowda S — Engineering Portfolio",
     description:
-      "Building full-stack web experiences with React.js, Next.js, Node.js, Express.js, MongoDB, and PostgreSQL.",
+      "B.E. ISE undergraduate (2027) building modern web experiences with React.js, Next.js, Node.js, Express.js, MongoDB, and PostgreSQL.",
     type: "website",
     locale: "en_IN",
     images: [
@@ -29,15 +30,15 @@ export const metadata: Metadata = {
         url: "/images/roshan-photo.jpg",
         width: 800,
         height: 800,
-        alt: "Roshan Gowda S — Full-Stack Developer",
+        alt: "Roshan Gowda S — B.E. ISE Undergraduate",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Roshan Gowda S — Full-Stack Developer Portfolio",
+    title: "Roshan Gowda S — Engineering Portfolio",
     description:
-      "Full-Stack Developer skilled in React.js, Next.js, Node.js, Express.js, MongoDB, and PostgreSQL.",
+      "B.E. ISE undergraduate (2027) skilled in React.js, Next.js, Node.js, Express.js, MongoDB, and PostgreSQL.",
     images: ["/images/roshan-photo.jpg"],
   },
 };

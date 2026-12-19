@@ -40,7 +40,7 @@ const PROJECT_DETAILS: ProjectDetail[] = [
   },
   {
     title: 'FoodSense',
-    subtitle: 'Smart Cafeteria & Food Waste Platform · Full-Stack',
+    subtitle: 'Smart Cafeteria & Food Waste Platform · Web App',
     synopsis:
       'Built an end-to-end smart cafeteria solution for predicting portions, tracking consumption trends, reducing food waste, and improving water efficiency.',
     stats: [
@@ -55,7 +55,7 @@ const PROJECT_DETAILS: ProjectDetail[] = [
   },
   {
     title: 'Community Resource Sharing',
-    subtitle: 'Full-Stack Platform · Next.js + Supabase + PostgreSQL',
+    subtitle: 'Web Platform · Next.js + Supabase + PostgreSQL',
     synopsis:
       'Built a neighborhood resource-sharing platform featuring PostgreSQL Row-Level Security (RLS), role-based access control, and real-time availability tracking via Supabase.',
     stats: [
@@ -158,12 +158,12 @@ export function ProjectsHelixSection() {
       <HelixRibbonHero
         greeting="Selected"
         name="Projects"
-        portrait="/images/roshan-face.png"
+        portrait="/images/roshan-projects.png"
         portraitAlt="Portrait of Roshan Gowda S"
         projects={HELIX_PROJECTS}
         showNav={false}
         count="( 06 projects )"
-        bio="Full-stack MERN, real-time collaboration, and open-source React UI work by Roshan Gowda S."
+        bio="MERN, real-time collaboration, and open-source React UI work by Roshan Gowda S."
         scrollHint="Scroll to spin · Click any project"
         background="#f6f4f0"
         foreground="#171412"
