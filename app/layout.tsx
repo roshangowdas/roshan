@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GyroscopeCursor } from "@/components/ui/gyroscope-cursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -59,7 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@900&display=swap"
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-[#f6f4f0] text-[#171412]">{children}</body>
+      <body className="min-h-full flex flex-col font-sans bg-[#f6f4f0] text-[#171412]">
+        <GyroscopeCursor color="#ff4829" outlineColor="#fbf9f5" size={26} />
+        {children}
+      </body>
     </html>
   );
 }

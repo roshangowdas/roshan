@@ -127,6 +127,7 @@ export interface EliasProps {
   navLinks?: { left: EliasNavItem[]; right: EliasNavItem[] }
   /** The navbar's call-to-action button. Default: not shown */
   navCta?: { label: string; href: string }
+  introCta?: { label: string; href: string; download?: boolean | string }
   /** The status note at the navbar's left edge (label and detail). Default: empty */
   navStatus?: { label: string; detail: string }
   /** The two giant name lines: the first in the accent colour, the second in ink. Default: empty */
@@ -193,6 +194,7 @@ interface EliasContextValue {
   BRAND: { name: string; href: string }
   NAV_LINKS: { left: EliasNavItem[]; right: EliasNavItem[] }
   NAV_CTA: { label: string; href: string } | undefined
+  INTRO_CTA: { label: string; href: string; download?: boolean | string } | undefined
   NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
   INTRO: { roles: string[]; headline: string[]; description: string }
@@ -1018,7 +1020,7 @@ const WRITTEN = {
 
 const AuthorIntro = () => {
   // Hooks
-  const { INTRO, MOTION } = useElias()
+  const { INTRO, INTRO_CTA, MOTION } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
 
@@ -1075,6 +1077,24 @@ const AuthorIntro = () => {
       >
         {INTRO.description}
       </m.p>
+
+      {INTRO_CTA && (
+        <m.div
+          className='mt-4'
+          initial={{ opacity: 0, transform: 'translateY(10px)' }}
+          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+          transition={reveal(reduceMotion, start + 0.65, 0.9)}
+        >
+          <a
+            href={INTRO_CTA.href}
+            download={INTRO_CTA.download}
+            className='inline-flex min-h-10 items-center gap-2 rounded-full border border-ea-ink/20 bg-ea-paper px-4 py-2 font-ea-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ea-ink transition-colors hover:border-ea-accent hover:bg-ea-accent hover:text-ea-page focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ea-accent'
+          >
+            <span>{INTRO_CTA.label}</span>
+            <ArrowUpRightIcon className='size-3.5' aria-hidden='true' />
+          </a>
+        </m.div>
+      )}
     </div>
   )
 }
@@ -3366,6 +3386,7 @@ const Elias = ({
   brand = { name: '', href: '#' },
   navLinks = { left: [], right: [] },
   navCta,
+  introCta,
   navStatus = { label: '', detail: '' },
   name = { first: '', last: '' },
   intro = { roles: [], headline: [], description: '' },
@@ -3384,6 +3405,7 @@ const Elias = ({
     BRAND: brand,
     NAV_LINKS: navLinks,
     NAV_CTA: navCta,
+    INTRO_CTA: introCta,
     NAV_STATUS: navStatus,
     NAME: name,
     INTRO: intro,

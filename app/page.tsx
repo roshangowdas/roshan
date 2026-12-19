@@ -7,7 +7,7 @@ import { CornerSocialDock } from '@/components/corner-social-dock'
 import { InkwellScrollComic } from '@/components/ui/inkwell-scroll-comic'
 import { CertificatesGallery } from '@/components/certificates-gallery'
 import { SkillsSection } from '@/components/skills-section'
-import HalftoneWordmarkFooter from '@/components/ui/halftone-wordmark-footer'
+import { SiteFooter } from '@/components/site-footer'
 
 const EXPERIENCE_SHEETS: FolderSheet[] = [
   {
@@ -56,6 +56,11 @@ export default function Home() {
           ],
         }}
         navCta={{ label: 'Contact', href: '#contact' }}
+        introCta={{
+          label: 'Download Resume',
+          href: '/Roshan_Gowda_S_Resume.pdf',
+          download: 'Roshan_Gowda_S_Resume.pdf',
+        }}
         navStatus={{ label: 'Bengaluru, IN', detail: 'Open to Software Developer Roles' }}
         name={{ first: 'Roshan', last: 'Gowda' }}
         intro={{
@@ -116,41 +121,7 @@ export default function Home() {
         <ContactSection />
       </section>
 
-      <HalftoneWordmarkFooter
-        wordmark="roshan"
-        label="Roshan Gowda S"
-        meta="©2026 · Bengaluru, Karnataka, India"
-        palette={{ background: '#171412', ink: '#f6f4f0', warm: '#ff4829' }}
-        fontFamily="'Gang of Three', 'Inter', ui-sans-serif, sans-serif"
-        monoFamily="'Gang of Three', 'IBM Plex Mono', ui-monospace, monospace"
-        height="clamp(440px, 58vw, 520px)"
-        columns={[
-          {
-            title: 'Sections',
-            links: [
-              { label: 'Home', href: '#top' },
-              { label: 'About', href: '#about' },
-              { label: 'Projects', href: '#projects' },
-            ],
-          },
-          {
-            title: 'Explore',
-            links: [
-              { label: 'Experience', href: '#experience' },
-              { label: 'Certificates', href: '#certificates' },
-              { label: 'Skills', href: '#skills' },
-            ],
-          },
-          {
-            title: 'Contact',
-            links: [
-              { label: '0243roshan@gmail.com', href: 'mailto:0243roshan@gmail.com' },
-              { label: '+91 6366309511', href: 'tel:+916366309511' },
-              { label: 'GitHub', href: 'https://github.com/roshangowdas' },
-            ],
-          },
-        ]}
-      />
+      <SiteFooter />
       <CornerSocialDock />
     </>
   )

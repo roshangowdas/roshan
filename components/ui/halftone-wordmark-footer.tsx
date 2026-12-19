@@ -28,6 +28,7 @@ export type HalftonePreset = "night" | "paper" | "ember" | "cobalt"
 export interface FooterLink {
   label: string
   href?: string
+  download?: boolean | string
 }
 
 export interface FooterColumn {
@@ -484,7 +485,7 @@ export default function HalftoneWordmarkFooter({
             <ul>
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href || "#"}>{l.label}</a>
+                  <a href={l.href || "#"} download={l.download}>{l.label}</a>
                 </li>
               ))}
             </ul>
