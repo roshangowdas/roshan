@@ -110,8 +110,8 @@ export function CertificatesGallery({ captureVerticalWheel = true }: { captureVe
             <span className="text-[#77716e]">12 Verified</span>
           </p>
           <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[0.98] font-black tracking-[0.03em] uppercase text-[#171412]">
-            Certificates <span className="text-[#77716e] pointer-coarse:hidden">· Scroll or Drag</span>
-            <span className="hidden text-[#77716e] pointer-coarse:inline">· Swipe</span>
+            Certificates
+            <span className="hidden text-[#77716e] pointer-coarse:inline"> · Swipe</span>
           </h2>
           <hr className="mt-4 h-[2px] w-[52px] border-0 bg-[#ff4829]" />
         </div>

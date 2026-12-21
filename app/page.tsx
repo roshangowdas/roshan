@@ -69,7 +69,7 @@ export default function Home() {
           description:
             'Information Science & Engineering undergrad skilled in React.js, Node.js, Express.js, MongoDB, and PostgreSQL. Published an open-source React library on npm.',
         }}
-        padSlot={<BusinessCard effect='shards' intensity={0.28} width='min(360px, 100%)' />}
+        padSlot={<BusinessCard effect='shards' intensity={0.28} width='min(360px, 100%)' showEffectPicker />}
       />
 
       <section id="about" aria-label="About Roshan Gowda S">
