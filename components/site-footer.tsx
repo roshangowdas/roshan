@@ -11,7 +11,7 @@ export function SiteFooter() {
       palette={{ background: '#171412', ink: '#f6f4f0', warm: '#ff4829' }}
       fontFamily="'Gang of Three', 'Inter', ui-sans-serif, sans-serif"
       monoFamily="'Gang of Three', 'IBM Plex Mono', ui-monospace, monospace"
-      height="clamp(440px, 58vw, 520px)"
+      height="clamp(360px, 58vw, 520px)"
       columns={[
         {
           title: 'Sections',

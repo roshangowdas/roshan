@@ -2004,7 +2004,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   --ea-nav-h: 84px;
   --ea-w: min(100cqw - 2 * var(--ea-gutter), 1440px);
   container-type: inline-size;
-  min-height: 100svh;
   overflow: clip;
 }
 
@@ -2345,7 +2344,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * the introduction, the writing pad, the book and the social links follow it
  */
 .ea-stage {
-  padding-block: 12px 40px;
+  padding-block: 8px 24px;
 }
 
 .ea-canvas {
@@ -2357,7 +2356,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     'pad'
     'book'
     'socials';
-  row-gap: 40px;
+  row-gap: 28px;
 }
 
 .ea-figure {
@@ -2823,6 +2822,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .ea-hero {
     display: grid;
     grid-template-rows: auto 1fr;
+    min-height: 100svh;
   }
 
   /**

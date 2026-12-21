@@ -566,7 +566,7 @@ export function ArcGallery({
 
   return (
     <section className={`relative ${className}`}>
-      <div ref={panel} className="relative h-svh touch-pan-y overflow-hidden select-none">
+      <div ref={panel} className="relative h-[72svh] min-h-[480px] touch-pan-y overflow-hidden select-none lg:h-svh">
         {children}
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         {cursor && (

@@ -29,8 +29,8 @@ export function ContactSection() {
   }
 
   return (
-    <div className="mx-auto w-[min(100%-32px,1440px)] py-20 sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)] lg:py-28">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
+    <div className="mx-auto w-[min(100%-32px,1440px)] py-12 sm:w-[min(100%-48px,1440px)] sm:py-20 lg:w-[min(100%-80px,1440px)] lg:py-28">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
         <div>
           <p className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#171412]">
             <span>Contact</span>

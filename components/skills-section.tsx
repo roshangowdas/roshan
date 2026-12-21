@@ -32,8 +32,8 @@ export function SkillsSection() {
         bloomStrength={1.6}
       />
 
-      <div className="relative z-10 mx-auto w-[min(100%-32px,1440px)] py-16 sm:w-[min(100%-48px,1440px)] sm:py-24 lg:w-[min(100%-80px,1440px)] lg:py-28">
-        <div className="mb-10 flex flex-col gap-4 sm:mb-12">
+      <div className="relative z-10 mx-auto w-[min(100%-32px,1440px)] py-12 sm:w-[min(100%-48px,1440px)] sm:py-20 lg:w-[min(100%-80px,1440px)] lg:py-28">
+        <div className="mb-7 flex flex-col gap-4 sm:mb-12">
           <p className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#f6f4f0]">
             <span>Capabilities</span>
             <span aria-hidden="true" className="text-[#ff4829]">

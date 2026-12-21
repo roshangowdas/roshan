@@ -156,6 +156,7 @@ export function ProjectsHelixSection() {
   return (
     <>
       <HelixRibbonHero
+        height="clamp(540px, 82svh, 100svh)"
         greeting="Selected"
         name="Projects"
         portrait="/images/roshan-projects.png"

@@ -91,7 +91,7 @@ export default function Home() {
       </section>
 
       <section id="experience" aria-label="Experience" className="bg-[#171412]">
-        <div className="h-[85svh] lg:h-[100svh]">
+        <div className="h-[64svh] min-h-[500px] lg:h-[100svh]">
           <FrostedFolderLookbook
             title="Experience"
             subtitle="Internship & Engineering"
