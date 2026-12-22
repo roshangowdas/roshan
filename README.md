@@ -11,10 +11,6 @@
 <h1>ROSHAN GOWDA S &nbsp;·&nbsp; 3D EDITORIAL PORTFOLIO</h1>
 
 <p>
-  <strong>B.E. Information Science &amp; Engineering Undergraduate (2027) &nbsp;·&nbsp; Bengaluru, India</strong>
-</p>
-
-<p>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16.5.1-171412?style=for-the-badge&logo=nextdotjs&logoColor=f6f4f0" alt="Next.js" /></a>
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.3.1-171412?style=for-the-badge&logo=react&logoColor=ff4829" alt="React" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5-171412?style=for-the-badge&logo=typescript&logoColor=f6f4f0" alt="TypeScript" /></a>
